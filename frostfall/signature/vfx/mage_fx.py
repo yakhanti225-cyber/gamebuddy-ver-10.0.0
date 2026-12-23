@@ -86,91 +86,132 @@ def on_ground(tree, x, y):
 
 # ---------- 1. sigil: frost grows along hand-laid strokes on the real stone ----------
 def sigil_segments():
+    """A six-fold snow sigil with a clear hierarchy: rim, glyph band, star lattice, one central snow crystal."""
     seg = []
-    def arc(r, a0, a1, w, n=64):
-        a = np.radians(np.linspace(a0, a1, n))
-        for i in range(n-1): seg.append((r*math.cos(a[i]), r*math.sin(a[i]), r*math.cos(a[i+1]), r*math.sin(a[i+1]), w))
-    arc(3.9, 8, 152, .045); arc(3.9, 166, 281, .045); arc(3.9, 296, 357, .045)          # broken on purpose, three gaps
-    arc(3.62, 30, 118, .018); arc(3.62, 190, 340, .018); arc(2.75, -40, 250, .030); arc(1.25, 70, 395, .022)
-    order = [0, 3, 5, 1, 7, 2, 4, 6, 5, 0, 2, 7, 1, 4]
-    for k, g in enumerate(order):
-        t = math.radians(14 + k*25.4 + rng.normal(0, 1.5)); c = np.array([math.cos(t), math.sin(t)]); s = np.array([-c[1], c[0]])
-        for (a, b), (d, e) in R.GLYPHS[g]:
-            p = c*(2.92 + b*.55) + s*(a-.5)*.42; q = c*(2.92 + e*.55) + s*(d-.5)*.42; seg.append((*p, *q, .020))
-    for t, r0, r1 in ((95, 1.25, 2.75), (215, 1.25, 3.62), (335, .4, 2.75)):             # three branching frost boughs
-        a = math.radians(t); c = np.array([math.cos(a), math.sin(a)])
-        seg.append((*(c*r0), *(c*r1), .030))
-        for u in (.3, .55, .78):
-            p = c*(r0 + (r1-r0)*u)
-            for side in (1, -1):
-                b = a + side*math.radians(60); seg.append((*p, *(p + np.array([math.cos(b), math.sin(b)])*(r1-r0)*.22*(1-u*.5)), .016))
+    P = lambda r, t: (r*math.cos(math.radians(t)), r*math.sin(math.radians(t)))
+    def line(a, b, w): seg.append((*a, *b, w))
+    def path(pts, w):
+        for a, b in zip(pts[:-1], pts[1:]): line(a, b, w)
+    def circ(r, w, c=(0, 0), a0=0, a1=360, n=180):
+        path([(c[0]+P(r, t)[0], c[1]+P(r, t)[1]) for t in np.linspace(a0, a1, n)], w)
+    circ(4.00, .026); circ(3.90, .007); circ(3.28, .014); circ(3.20, .005)
+    for i in range(144):                                                       # fine graduation on the rim
+        t = i*2.5; line(P(4.06, t), P(4.11 if i % 6 else 4.24, t), .005)
+    order = [0, 3, 5, 1, 7, 2, 4, 6]
+    for i in range(36):                                                        # one line of script
+        t = i*10 + 5; c = np.array(P(1, t)); side = np.array([-c[1], c[0]])
+        for (a, b), (d, e) in R.GLYPHS[order[(i*5) % 8]]:
+            line(tuple(c*(3.40 + b*.38) + side*(a-.5)*.27), tuple(c*(3.40 + e*.38) + side*(d-.5)*.27), .009)
+    for k in (0, 60):                                                          # two interlaced triangles, doubled
+        for r, w in ((3.18, .011), (2.98, .005)):
+            path([P(r, k+90+120*i) for i in range(4)], w)
+    for i in range(6):
+        t = 30 + i*60; c = P(3.18, t + 0)
+        circ(.30, .009, P(2.62, t), n=48); circ(.20, .004, P(2.62, t), n=40)
+        for u in range(6):                                                     # a tiny flake in each node
+            q = P(2.62, t); e = P(.15, u*60 + t); line(q, (q[0]+e[0], q[1]+e[1]), .006)
+    circ(1.95, .010); circ(1.86, .004)
+    for i in range(12): circ(1.93*math.tan(math.radians(15)), .0045, P(1.93/math.cos(math.radians(15)), i*30), i*30+105, i*30+255, 40)
+    for i in range(6):                                                         # the crystal: six dendrite arms
+        t = 90 + i*60; o = np.array(P(1, t))
+        line((0, 0), tuple(o*1.78), .019)
+        for r, ln, w in ((.55, .34, .011), (.90, .46, .010), (1.25, .34, .008), (1.52, .20, .007)):
+            for sd in (60, -60):
+                e = np.array(P(ln, t+sd)); base = o*r; tip = base + e; line(tuple(base), tuple(tip), w)
+                for f in (.45, .72):
+                    m = base + e*f; line(tuple(m), tuple(m + np.array(P(ln*.28*(1-f*.5), t))), .005)
+        path([tuple(o*1.78), P(1.62, t+4), P(1.50, t), P(1.62, t-4), tuple(o*1.78)], .007)
+    path([P(.42, 60*i) for i in range(7)], .009); path([P(.30, 30+60*i) for i in range(7)], .005)
     return seg
 
 def circle(tree, centre):
-    n = 500 if DRAFT else 1100; xs = np.linspace(-4.2, 4.2, n); X, Y = np.meshgrid(xs, xs, indexing="ij")
+    """thin precise lines of light on the stone, with feathery frost creeping out from them"""
+    n = 700 if DRAFT else 1500; xs = np.linspace(-4.5, 4.5, n); X, Y = np.meshgrid(xs, xs, indexing="ij")
     dist = np.full(X.shape, 9.0)
     for x0, y0, x1, y1, w in sigil_segments():
-        pad = w + .12; i0, i1 = np.searchsorted(xs, [min(x0, x1)-pad, max(x0, x1)+pad]); j0, j1 = np.searchsorted(xs, [min(y0, y1)-pad, max(y0, y1)+pad])
+        pad = .42; i0, i1 = np.searchsorted(xs, [min(x0, x1)-pad, max(x0, x1)+pad]); j0, j1 = np.searchsorted(xs, [min(y0, y1)-pad, max(y0, y1)+pad])
         x, y = X[i0:i1, j0:j1], Y[i0:i1, j0:j1]; dx, dy = x1-x0, y1-y0; t = np.clip(((x-x0)*dx + (y-y0)*dy)/(dx*dx+dy*dy+1e-9), 0, 1)
         dist[i0:i1, j0:j1] = np.minimum(dist[i0:i1, j0:j1], np.hypot(x-x0-t*dx, y-y0-t*dy) - w)
-    ragged = dist + (fbm(X*9, Y*9, 4, 91)-.5)*.10 + (fbm(X*33, Y*33, 3, 92)-.5)*.035
-    cover = 1 - smooth(-.012, .045, ragged); core = 1 - smooth(-.022, .004, dist + (fbm(X*20, Y*20, 3, 93)-.5)*.018)
-    used = cover > .02
-    q = used[:-1, :-1] | used[1:, :-1] | used[:-1, 1:] | used[1:, 1:]
-    ids = -np.ones(X.shape, int); need = np.zeros(X.shape, bool)
+    core = 1 - smooth(-.004, .007, dist); halo = np.exp(-np.maximum(dist, 0)/.035)
+    wx = X + (fbm(X*3, Y*3, 4, 94)-.5)*.35; wy = Y + (fbm(X*3, Y*3, 4, 95)-.5)*.35
+    fern = (1 - smooth(.0, .09, np.abs(fbm(wx*7, wy*7, 4, 96)-.5))) * np.exp(-np.maximum(dist, 0)/.11) * smooth(.40, .62, fbm(X*1.3, Y*1.3, 4, 97))
+    cover = np.clip(np.maximum(core, fern*.55) + halo*.10, 0, 1)
+    used = cover > .02; q = used[:-1, :-1] | used[1:, :-1] | used[:-1, 1:] | used[1:, 1:]
+    need = np.zeros(X.shape, bool)
     for di, dj in ((0, 0), (1, 0), (0, 1), (1, 1)): need[di:n-1+di, dj:n-1+dj] |= q
-    ids[need] = np.arange(need.sum())
-    pts = [(centre[0]+X[i, j], centre[1]+Y[i, j], on_ground(tree, centre[0]+X[i, j], centre[1]+Y[i, j]) + .004 + .018*cover[i, j]) for i, j in zip(*np.nonzero(need))]
+    ids = -np.ones(X.shape, int); ids[need] = np.arange(need.sum())
+    pts = [(centre[0]+X[i, j], centre[1]+Y[i, j], on_ground(tree, centre[0]+X[i, j], centre[1]+Y[i, j]) + .022) for i, j in zip(*np.nonzero(need))]
     faces = [(ids[i, j], ids[i+1, j], ids[i+1, j+1], ids[i, j+1]) for i, j in zip(*np.nonzero(q))]
-    m = M("SigilFrost"); c = m.attr("cover"); k = m.attr("core")
-    m.put(m.b.inputs["Base Color"], (.62, .72, .84)); m.put(m.b.inputs["Roughness"], .55)
-    m.put(m.b.inputs["Alpha"], m.math("MULTIPLY", c, m.rng(m.noise(28, detail=6), .34, .62, .25, 1.0)))
-    m.put(m.b.inputs["Normal"], m.bump(m.noise(40, detail=8), .02))
-    m.put(m.b.inputs["Emission Color"], (.10, .48, .85)); m.put(m.b.inputs["Emission Strength"], m.math("MULTIPLY", m.math("MULTIPLY", k, m.rng(m.noise(1.4), .40, .65)), 2.4))
-    mesh("Sigil", pts, faces, m.m, dict(cover=cover[need], core=core[need]), 180)
-    ii, jj = np.nonzero(cover > .8); pick = rng.choice(len(ii), min(len(ii), 2500 if DRAFT else 14000), replace=False)
-    p = np.array([(centre[0]+X[ii[k], jj[k]], centre[1]+Y[ii[k], jj[k]], 0) for k in pick]); p[:, 2] = [on_ground(tree, a, b)+.015 for a, b, _ in p]
-    needles(p, np.tile([0, 0, 1.0], (len(p), 1)), .035, rime())
+    m = M("SigilLight"); c = m.attr("cover"); k = m.attr("core"); h = m.attr("halo")
+    m.put(m.b.inputs["Base Color"], (.55, .68, .82)); m.put(m.b.inputs["Roughness"], .4); m.put(m.b.inputs["Alpha"], c)
+    m.put(m.b.inputs["Emission Color"], m.mix((.05, .30, .75), (.62, .90, 1.0), k))
+    breathe = m.rng(m.noise(.9), .35, .68, .6, 1.25)
+    m.put(m.b.inputs["Emission Strength"], m.math("MULTIPLY", m.math("ADD", m.math("MULTIPLY", k, 3.2), m.math("MULTIPLY", h, .9)), breathe))
+    mesh("Sigil", pts, faces, m.m, dict(cover=cover[need], core=core[need], halo=halo[need]), 180)
+    ii, jj = np.nonzero(fern > .6); pick = rng.choice(len(ii), min(len(ii), 1500 if DRAFT else 7000), replace=False)
+    p = np.array([(centre[0]+X[ii[k], jj[k]], centre[1]+Y[ii[k], jj[k]], 0) for k in pick]); p[:, 2] = [on_ground(tree, a, b)+.02 for a, b, _ in p]
+    needles(p, np.tile([0, 0, 1.0], (len(p), 1)), .022, rime())
 
-# ---------- 2. ward: irregular ice plates locking together around the caster ----------
-def ward(centre):
-    mat = ice("Ward", .05)
-    bm_seeds = 110; k = np.arange(bm_seeds) + .5; phi = np.arccos(1 - 2*k/bm_seeds); th = math.pi*(1+5**.5)*k
-    seeds = np.stack([np.sin(phi)*np.cos(th), np.sin(phi)*np.sin(th), np.cos(phi)], -1) + rng.normal(0, .07, (bm_seeds, 3))
-    seeds /= np.linalg.norm(seeds, axis=1)[:, None]
+def flat_floor():
+    """level dark flagstone so the drawing stays undistorted"""
+    n = 260; xs = np.linspace(-14, 14, n); X, Y = np.meshgrid(xs, xs, indexing="ij")
+    Z = (fbm(X*.7, Y*.7, 5, 98)-.5)*.03
+    mesh("Slab", np.stack([X, Y, Z], -1).reshape(-1, 3), grid_faces(n, n), R.mat_stone(), dict(frost=np.zeros(X.size)), 60)
+    ob = bpy.data.objects["Slab"]; return BVHTree.FromPolygons([v.co for v in ob.data.vertices], [list(p.vertices) for p in ob.data.polygons])
+
+# ---------- 2. ice ward: clear hexagonal panes joined into one thin wall in front of the player ----------
+def wall(tree, x0=1.9):
+    """flat-topped hexagons laid on a gently bowed surface facing +X; each pane is thin, bevelled and clear"""
     import bmesh
-    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=6, radius=1.0)
-    verts = np.array([v.co for v in bm.verts]); tris = np.array([[v.index for v in f.verts] for f in bm.faces]); bm.free()
-    cent = verts[tris].mean(1); cent /= np.linalg.norm(cent, axis=1)[:, None]
-    cell = np.argmax(cent @ seeds.T, axis=1)
-    radii = np.array([2.35, 2.35, 3.55])
-    edge_pts, edge_n = [], []
-    for c in range(bm_seeds):
-        t = tris[cell == c]
-        if len(t) == 0: continue
-        used, inv = np.unique(t, return_inverse=True); v = verts[used]; s = seeds[c]
-        # plates lock in from the ground up and from the casting side first; the rest are still arriving
-        formed = s[2]*.75 - s[0]*.35 - s[1]*.55 + rng.normal(0, .12)
-        if s[2] < -.78 or formed > .62: continue
-        away = max(0.0, formed - .18)
-        v = s + (v - s)*(.93 - away*.25)
-        outer = v*radii*(1 + rng.normal(0, .008)) + s*away*1.3
-        spin = rng.normal(0, away*.9, 3); o = outer.mean(0)
-        outer = o + (outer - o) + np.cross(spin, outer - o)
-        normal = s/radii; normal /= np.linalg.norm(normal)
-        thick = .075*rng.uniform(.6, 1.3); inner = outer - normal*thick
-        n = len(used); faces = [tuple(f) for f in inv.reshape(-1, 3)]
-        edges = {}
-        for f in faces:
-            for a, b in ((f[0], f[1]), (f[1], f[2]), (f[2], f[0])): edges[(a, b)] = True
-        rim = [(a, b) for a, b in edges if (b, a) not in edges]
-        faces += [tuple(n+i for i in f[::-1]) for f in faces] + [(b, a, n+a, n+b) for a, b in rim]
-        mesh("Plate", np.concatenate([outer, inner]) + centre, faces, mat, sharp=40)
-        for a, b in rim:
-            for u in rng.random(3):
-                p = outer[a]*(1-u) + outer[b]*u + centre; edge_pts.append(p); edge_n.append(normal)
-    pick = rng.choice(len(edge_pts), min(len(edge_pts), 9000), replace=False)
-    needles(np.array(edge_pts)[pick], np.array(edge_n)[pick], .030, rime())
+    R_ = .62; W = 3.35                                            # hex radius, half width of the wall
+    def surf(y, z, depth=0.0): return Vector((x0 - .75*(y/W)**2 + depth, y, z))
+    clear = M("Pane"); clear.put(clear.b.inputs["Base Color"], (.80, .93, 1.0)); clear.b.inputs["Transmission Weight"].default_value = 1.0
+    clear.b.inputs["IOR"].default_value = 1.10
+    clear.put(clear.b.inputs["Roughness"], clear.math("ADD", .008, clear.math("MULTIPLY", clear.rng(clear.noise(1.6, detail=8, rough=.7), .55, .72), .16)))
+    clear.put(clear.b.inputs["Normal"], clear.bump(clear.noise(1.4, detail=2), .006))
+    clear.put(clear.b.inputs["Emission Color"], (.22, .60, .95))
+    clear.put(clear.b.inputs["Emission Strength"], clear.rng(clear.n("ShaderNodeLayerWeight").outputs["Facing"], .0, .9, .018, .07))
+    glow = M("Seam"); glow.put(glow.b.inputs["Base Color"], (.55, .80, .95)); glow.put(glow.b.inputs["Roughness"], .15)
+    glow.put(glow.b.inputs["Emission Color"], (.30, .72, 1.0))
+    glow.put(glow.b.inputs["Emission Strength"], glow.rng(glow.noise(.8), .35, .68, .35, 2.2))
+    frosty = rime(); foot_pts, foot_n = [], []
+    dy, dz = 1.5*R_, math.sqrt(3)*R_
+    for col in range(-4, 5):
+        y = col*dy
+        if abs(y) > W: continue
+        for row in range(0, 8):
+            z = dz*.5 + row*dz + (dz/2 if col % 2 else 0)
+            top = 6.1 - 1.1*(abs(y)/W)**2 + rng.normal(0, .35)
+            if z > top + .55: continue
+            forming = max(0.0, z - (top - .15))                     # the last panes are still sliding into place
+            k = max(.45, 1.0 - forming*.6); lift = forming*.35
+            corners = [(y + math.cos(a)*R_*1.0*k, z + lift + math.sin(a)*R_*1.0*k) for a in np.radians(np.arange(0, 360, 60))]
+            depth = rng.normal(0, .012) + forming*.25*rng.choice([-1, 1])
+            front = [surf(cy, cz, depth + .028) for cy, cz in corners]; back = [surf(cy, cz, depth - .028) for cy, cz in corners]
+            bm = bmesh.new(); vf = [bm.verts.new(v) for v in front]; vb = [bm.verts.new(v) for v in back]
+            bm.faces.new(vf); bm.faces.new(vb[::-1])
+            for a in range(6): bm.faces.new([vf[a], vb[a], vb[(a+1) % 6], vf[(a+1) % 6]])
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            bmesh.ops.bevel(bm, geom=[e for e in bm.edges], offset=.008, segments=2, affect="EDGES")
+            me = bpy.data.meshes.new("Hex"); bm.to_mesh(me); bm.free(); me.materials.append(clear.m)
+            bpy.context.scene.collection.objects.link(bpy.data.objects.new("Hex", me))
+            for a in range(6):                                       # thin lit seam around every pane
+                tube([front[a].lerp(front[(a+1) % 6], t) + Vector((.004, 0, 0)) for t in (0, .5, 1)], [.011]*3, glow.m, 6)
+            if row == 0:
+                for _ in range(700 if DRAFT else 2600):
+                    u = rng.random()**2.2; yy = y + rng.uniform(-R_, R_)*.95
+                    foot_pts.append(np.array(surf(yy, .02 + u*dz*.75, .035))); foot_n.append(np.array([1.0, 0, .2]))
+    needles(foot_pts, foot_n, .024, frosty)
+    pane = ice("Foot", .06)
+    for _ in range(70):
+        y = rng.uniform(-W, W); x = x0 - .75*(y/W)**2 + rng.normal(0, .18); L = float(rng.lognormal(-1.25, .45))
+        shard((x, y, on_ground(tree, x, y) + L*.28), (rng.normal(0, .35), rng.normal(0, .35), 1), L, L*.13, pane, 6)
+    nb = 2500; y = rng.uniform(-W, W, nb)
+    src = np.stack([x0 - .75*(y/W)**2 + rng.normal(0, .18, nb), y, rng.uniform(.05, .3, nb)], -1)
+    cold_vapour.LO = np.array([x0-3.0, -4.4, -.1]); cold_vapour.HI = np.array([x0+2.2, 4.4, 2.4])
+    fog = cold_vapour.Vapour(src, res=72 if DRAFT else 120); fog.domain_mesh(mesh, fog.make_material(M, .45))
+    for i in range(18): fog.step()
+    fog.upload()
 
 # ---------- 3. attack: ice lances, their cold trails, and the hit ----------
 def attack(start, target, tree):
@@ -202,14 +243,19 @@ def attack(start, target, tree):
     for i in range(14): fog.step()
     fog.upload()
 
+def shrink(k, about):
+    for o in bpy.data.objects:
+        if o.name.startswith(("RobeBody", "Mantle", "Limb")):
+            for v in o.data.vertices: v.co = Vector(about) + (v.co - Vector(about))*k
+
 def main():
-    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; tree = ground()
+    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; tree = flat_floor() if SCENE in ("circle", "armor") else ground()
     if SCENE == "circle":
-        circle(tree, (.0, 0)); mage(0, 0, on_ground(tree, 0, 0), (.8, -.6, -.35))
-        cam, look, lens = (5.0, -14.5, 11.5), (0, -.2, 1.1), 52
+        circle(tree, (.0, 0)); mage(0, 0, 0, (.8, -.6, -.35)); shrink(.62, (0, 0, 0))
+        cam, look, lens = (0, -11.0, 17.0), (0, -.4, .4), 62
     elif SCENE == "armor":
-        mage(0, 0, on_ground(tree, 0, 0), (1.0, -.5, .1)); ward(np.array([0.1, 0, 3.0]))
-        cam, look, lens = (7.0, -17.0, 6.0), (0, 0, 3.0), 60
+        mage(-.6, 0, 0, (1.0, -.25, .1)); shrink(.92, (-.6, 0, 0)); wall(tree)
+        cam, look, lens = (17.0, -8.6, 5.6), (.7, 0, 2.8), 62
     else:
         hand = mage(-5.2, 0, on_ground(tree, -5.2, 0), (1, -.12, .08))
         attack(np.array([hand[0]+.5, -.55, hand[2]]), np.array([5.0, -.4, 3.7]), tree)
@@ -219,14 +265,15 @@ def main():
     env.image = bpy.data.images.load(str(pathlib.Path(bpy.utils.resource_path("LOCAL")) / "datafiles/studiolights/world/night.exr"))
     bg = t.nodes["Background"]; t.links.new(env.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .55
     lp = t.nodes.new("ShaderNodeLightPath"); mix = t.nodes.new("ShaderNodeMixShader"); dark = t.nodes.new("ShaderNodeBackground")
-    dark.inputs[0].default_value = (.006, .009, .015, 1); t.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+    dark.inputs[0].default_value = (.006, .009, .015, 1); see = t.nodes.new("ShaderNodeMath"); see.operation = "MAXIMUM"; t.links.new(lp.outputs["Is Camera Ray"], see.inputs[0]); t.links.new(lp.outputs["Is Transmission Ray"], see.inputs[1]); t.links.new(see.outputs[0], mix.inputs[0])
     t.links.new(bg.outputs[0], mix.inputs[1]); t.links.new(dark.outputs[0], mix.inputs[2]); t.links.new(mix.outputs[0], t.nodes["World Output"].inputs["Surface"])
     area("moon", (-7, -6, 12), (0, 0, 2), 2.5, 2300, (.70, .80, 1.0))
     area("back", (6, 8, 7), (0, 0, 3), 3.0, 2600, (.55, .70, 1.0))
     area("lamp", (10, -5, 2.5), (0, 0, 2.5), 1.5, 650, (1.0, .62, .34))
+    if SCENE == "armor": area("through", (.6, -5.0, 5.5), (-.6, 0, 3.0), 2.0, 900, (.85, .9, 1.0))
     c = bpy.data.cameras.new("c"); c.lens = lens; o = bpy.data.objects.new("c", c); sc.collection.objects.link(o); sc.camera = o
     o.location = cam; o.rotation_euler = (Vector(look)-Vector(cam)).to_track_quat("-Z", "Y").to_euler()
-    c.dof.use_dof = True; c.dof.aperture_fstop = 1.6; c.dof.focus_distance = (Vector(look)-Vector(cam)).length
+    c.dof.use_dof = True; c.dof.aperture_fstop = 1.6 if SCENE == "attack" else 4.0; c.dof.focus_distance = (Vector(look)-Vector(cam)).length
     sc.render.engine = "CYCLES"; sc.cycles.use_denoising = True; sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"; sc.cycles.transparent_max_bounces = 32; sc.cycles.max_bounces = 12
     sc.cycles.samples = 16 if DRAFT else 96; sc.cycles.adaptive_threshold = .02
