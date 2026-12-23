@@ -1,0 +1,213 @@
+{
+ "asset_id": "FF-VFX-012",
+ "system": "NS_FF_UmbralCollapse",
+ "thai_name": "ยุบตัวเงามืด",
+ "class_": "Rogue",
+ "element": "Darkness",
+ "gameplay_cue": "GameplayCue.FF.Rogue.UmbralCollapse",
+ "units": "preview metres, Y up, +X forward. Unreal = (x, z, y) * 100 cm",
+ "anim": {
+  "type": "cast",
+  "notify_windup_s": 0.0,
+  "notify_active_s": 0.55,
+  "notify_contact_s": 0.8,
+  "end_s": 1.8
+ },
+ "sync": "orb radius = gameplay hit radius * 0.9",
+ "user_params": {
+  "User.Direction": "Vector",
+  "User.Severity": "Float 0..1",
+  "User.WeaponWeight": "Float 0..1",
+  "User.AttackSpeed": "Float (time scale)",
+  "User.SurfaceType": "Int",
+  "User.DensityScale": "Float"
+ },
+ "response_rules": {
+  "spawn_count": "base * DensityScale * lerp(0.7,1.3,Severity)",
+  "shake_and_debris": "* lerp(0.6,1.4,WeaponWeight)",
+  "playback": "AttackSpeed scales anticipation and trail only"
+ },
+ "effect_type": "EFT_FF_Combat",
+ "pooling": "AutoRelease",
+ "fixed_bounds_cm": [
+  -400,
+  -400,
+  -50,
+  500,
+  400,
+  400
+ ],
+ "significance": "distance to local view; own player first",
+ "cull_distance_cm": 6000,
+ "emitters": [
+  {
+   "emitter": "E00_Lightdrained",
+   "renderer": "Sprite",
+   "stage": "anticipation",
+   "sim": "CPU",
+   "start_s": 0.1,
+   "duration_s": 0.65,
+   "cull_priority": "standard",
+   "burst_count": 80,
+   "collision": "none",
+   "sprite_atlas_cell": 1,
+   "source_values": {
+    "count": 80,
+    "at": [
+     1.7,
+     1.15,
+     0
+    ],
+    "shape": "sphere",
+    "r": 1.2,
+    "implode": true,
+    "swirl": 3,
+    "life": [
+     0.35,
+     0.6
+    ],
+    "size": [
+     0.035,
+     0.012
+    ],
+    "spr": 1,
+    "stretch": 0.07,
+    "col": "#8b7fb0",
+    "add": true
+   }
+  },
+  {
+   "emitter": "E01_Voidorb",
+   "renderer": "Mesh (sphere, FF_VoidDistort)",
+   "stage": "impact",
+   "sim": "CPU",
+   "start_s": 0.5,
+   "duration_s": 0.62,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "at": [
+     1.7,
+     1.15,
+     0
+    ],
+    "r": 0.45,
+    "col": "#030207",
+    "rim": "#3b2159"
+   }
+  },
+  {
+   "emitter": "E02_Lenspull",
+   "renderer": "Sprite (refraction)",
+   "stage": "impact",
+   "sim": "CPU",
+   "start_s": 0.5,
+   "duration_s": 0.6,
+   "cull_priority": "standard",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "at": [
+     1.7,
+     1.15,
+     0
+    ],
+    "r1": 1.2,
+    "amt": -0.08
+   }
+  },
+  {
+   "emitter": "E03_Collapsering",
+   "renderer": "Mesh (SM_FF_ShockRing)",
+   "stage": "impact",
+   "sim": "CPU",
+   "start_s": 0.98,
+   "duration_s": 0.2,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "at": [
+     1.7,
+     1.15,
+     0
+    ],
+    "r0": 1.0,
+    "r1": 0.02,
+    "w": 0.05,
+    "face": "view",
+    "col": "#6b4a94"
+   }
+  },
+  {
+   "emitter": "E04_Ashofshadow",
+   "renderer": "Sprite",
+   "stage": "residual",
+   "sim": "CPU",
+   "start_s": 1.12,
+   "duration_s": 0.68,
+   "cull_priority": "cosmetic",
+   "burst_count": 45,
+   "collision": "none",
+   "sprite_atlas_cell": 2,
+   "source_values": {
+    "count": 45,
+    "at": [
+     1.7,
+     1.15,
+     0
+    ],
+    "shape": "sphere",
+    "r": 0.2,
+    "radial": true,
+    "speed": [
+     0.3,
+     1.2
+    ],
+    "g": -1.5,
+    "drag": 2,
+    "curl": 0.15,
+    "life": [
+     0.35,
+     0.65
+    ],
+    "size": [
+     0.09,
+     0.02
+    ],
+    "spr": 2,
+    "flip": 4,
+    "col": "#0c0a12",
+    "alpha": 0.9
+   }
+  },
+  {
+   "emitter": "E05_Shadowstain",
+   "renderer": "DecalComponent",
+   "stage": "decal",
+   "sim": "CPU",
+   "start_s": 0.55,
+   "duration_s": 1.25,
+   "cull_priority": "cosmetic",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": 14,
+   "source_values": {
+    "at": [
+     1.7,
+     0.02,
+     0
+    ],
+    "size": 1.0,
+    "spr": 14,
+    "col": "#04030a",
+    "grow": 0.4
+   }
+  }
+ ],
+ "status": "Specification only. Not authored or tested in Unreal."
+}

@@ -1,0 +1,285 @@
+{
+ "asset_id": "FF-VFX-014",
+ "system": "NS_FF_ForkedVerdict",
+ "thai_name": "อัสนีแตกแขนง",
+ "class_": "Mage",
+ "element": "Lightning",
+ "gameplay_cue": "GameplayCue.FF.Mage.ForkedVerdict",
+ "units": "preview metres, Y up, +X forward. Unreal = (x, z, y) * 100 cm",
+ "anim": {
+  "type": "cast",
+  "notify_windup_s": 0.0,
+  "notify_active_s": 0.6,
+  "notify_contact_s": 0.7,
+  "end_s": 1.6
+ },
+ "sync": "two arrays give the dodge window; strike = cue time",
+ "user_params": {
+  "User.Direction": "Vector",
+  "User.Severity": "Float 0..1",
+  "User.WeaponWeight": "Float 0..1",
+  "User.AttackSpeed": "Float (time scale)",
+  "User.SurfaceType": "Int",
+  "User.DensityScale": "Float"
+ },
+ "response_rules": {
+  "spawn_count": "base * DensityScale * lerp(0.7,1.3,Severity)",
+  "shake_and_debris": "* lerp(0.6,1.4,WeaponWeight)",
+  "playback": "AttackSpeed scales anticipation and trail only"
+ },
+ "effect_type": "EFT_FF_Combat",
+ "pooling": "AutoRelease",
+ "fixed_bounds_cm": [
+  -400,
+  -400,
+  -50,
+  500,
+  400,
+  400
+ ],
+ "significance": "distance to local view; own player first",
+ "cull_distance_cm": 6000,
+ "emitters": [
+  {
+   "emitter": "E00_Skyarray",
+   "renderer": "DecalComponent",
+   "stage": "anticipation",
+   "sim": "CPU",
+   "start_s": 0.05,
+   "duration_s": 0.7,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": 12,
+   "source_values": {
+    "at": [
+     1.7,
+     2.85,
+     0
+    ],
+    "size": 1.1,
+    "spr": 12,
+    "col": "#7f8fe0",
+    "add": true,
+    "spin": 3
+   }
+  },
+  {
+   "emitter": "E01_Targetmark",
+   "renderer": "DecalComponent",
+   "stage": "anticipation",
+   "sim": "CPU",
+   "start_s": 0.05,
+   "duration_s": 0.65,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": 12,
+   "source_values": {
+    "at": [
+     1.7,
+     0.02,
+     0
+    ],
+    "size": 0.9,
+    "spr": 12,
+    "col": "#aab6ff",
+    "add": true,
+    "spin": -1.5
+   }
+  },
+  {
+   "emitter": "E02_Leader",
+   "renderer": "Beam (ribbon)",
+   "stage": "anticipation",
+   "sim": "CPU",
+   "start_s": 0.55,
+   "duration_s": 0.14,
+   "cull_priority": "standard",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "a": [
+     1.7,
+     2.85,
+     0
+    ],
+    "b": [
+     1.75,
+     0.05,
+     0
+    ],
+    "branches": 2,
+    "jit": 0.12,
+    "w": 0.012,
+    "col": "#8d9cf0",
+    "hz": 30
+   }
+  },
+  {
+   "emitter": "E03_Mainstroke",
+   "renderer": "Beam (ribbon)",
+   "stage": "contact",
+   "sim": "CPU",
+   "start_s": 0.7,
+   "duration_s": 0.14,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "a": [
+     1.7,
+     2.85,
+     0
+    ],
+    "b": [
+     1.7,
+     0.02,
+     0
+    ],
+    "branches": 6,
+    "jit": 0.22,
+    "w": 0.055,
+    "col": "#dfe6ff",
+    "hz": 24
+   }
+  },
+  {
+   "emitter": "E04_Restrike",
+   "renderer": "Beam (ribbon)",
+   "stage": "impact",
+   "sim": "CPU",
+   "start_s": 0.9,
+   "duration_s": 0.09,
+   "cull_priority": "standard",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "a": [
+     1.7,
+     2.85,
+     0
+    ],
+    "b": [
+     1.62,
+     0.02,
+     0.1
+    ],
+    "branches": 3,
+    "jit": 0.2,
+    "w": 0.03,
+    "col": "#b9c6ff",
+    "hz": 30
+   }
+  },
+  {
+   "emitter": "E05_Groundarcs",
+   "renderer": "Sprite",
+   "stage": "impact",
+   "sim": "CPU",
+   "start_s": 0.7,
+   "duration_s": 0.4,
+   "cull_priority": "standard",
+   "burst_count": 50,
+   "collision": "CPU plane/scene depth",
+   "sprite_atlas_cell": 1,
+   "source_values": {
+    "count": 50,
+    "at": [
+     1.7,
+     0.05,
+     0
+    ],
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "cone": 1,
+    "speed": [
+     2,
+     5
+    ],
+    "g": -9.8,
+    "drag": 2,
+    "life": [
+     0.1,
+     0.35
+    ],
+    "size": [
+     0.015,
+     0.004
+    ],
+    "spr": 1,
+    "stretch": 0.07,
+    "col": "#cfd8ff",
+    "add": true,
+    "bounce": 0.2
+   }
+  },
+  {
+   "emitter": "E06_Burnglyph",
+   "renderer": "DecalComponent",
+   "stage": "decal",
+   "sim": "CPU",
+   "start_s": 0.72,
+   "duration_s": 0.88,
+   "cull_priority": "cosmetic",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": 11,
+   "source_values": {
+    "at": [
+     1.7,
+     0.02,
+     0
+    ],
+    "size": 1.1,
+    "spr": 11,
+    "col": "#4a58b0",
+    "add": true
+   }
+  },
+  {
+   "emitter": "E07_Thunderflash",
+   "renderer": "Sprite",
+   "stage": "contact",
+   "sim": "CPU",
+   "start_s": 0.7,
+   "duration_s": 0.08,
+   "cull_priority": "standard",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": 0,
+   "source_values": {
+    "at": [
+     1.7,
+     1.2,
+     0
+    ],
+    "size": 1.8,
+    "spr": 0,
+    "col": "#aebcff"
+   }
+  },
+  {
+   "emitter": "E08_Thundershake",
+   "renderer": "CameraShake asset (not Niagara)",
+   "stage": "impact",
+   "sim": "CPU",
+   "start_s": 0.7,
+   "duration_s": 0.3,
+   "cull_priority": "standard",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "amp": 0.07
+   }
+  }
+ ],
+ "status": "Specification only. Not authored or tested in Unreal."
+}

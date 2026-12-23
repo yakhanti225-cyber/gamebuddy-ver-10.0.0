@@ -1,0 +1,14 @@
+//--FUNCS--
+float3 Ramp(float t){
+  float3 c = lerp(float3(0.0,0.0,0.0), float3(0.45,0.03,0.0), saturate(t * 3.0));
+  c = lerp(c, float3(1.0,0.34,0.02), saturate((t - 0.33) * 3.0));
+  return lerp(c, float3(1.0,0.84,0.5), saturate((t - 0.72) * 3.6));
+}
+//--BODY--
+float4 a = FlowTex.Sample(FlowTexSampler, UV * float2(1.0, 0.8) - float2(0.0, Time * RiseSpeed));
+float2 warp = (a.rg - 0.5) * Turbulence * UV.y;
+float4 b = FlowTex.Sample(FlowTexSampler, (UV + warp) * 1.7 - float2(Time * 0.11, Time * RiseSpeed * 1.9));
+float shape = saturate(1.0 - length((UV + warp - float2(0.5,0.38)) * float2(2.4, 1.45)));
+float heat = saturate(shape * (0.45 + b.b * 1.5) - UV.y * 0.18 - (1.0 - LifeAlpha) * 0.4);
+Opacity = smoothstep(0.03, 0.22, heat);
+return Ramp(heat) * EmissiveIntensity;

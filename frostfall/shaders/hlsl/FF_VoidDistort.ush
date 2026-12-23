@@ -1,0 +1,16 @@
+//--FUNCS--
+float2 Swirl(float2 p, float k){
+  float r = length(p), a = atan2(p.y, p.x) + k / (r * 6.0 + 0.35);
+  return float2(cos(a), sin(a)) * r;
+}
+//--BODY--
+float2 p = UV - 0.5;
+float r = length(p) * 2.0;
+float2 s = Swirl(p, Time * SwirlSpeed);
+float4 t = VeinTex.Sample(VeinTexSampler, s + 0.5);
+float core = smoothstep(CoreRadius + 0.06, CoreRadius, r + (t.r - 0.5) * 0.18);
+float halo = smoothstep(1.0, CoreRadius, r);
+Refraction = 1.0 + (s - p) * halo * (1.0 - core) * DistortStrength;
+Opacity = saturate(core + halo * t.g * 0.8);
+float rim = smoothstep(0.08, 0.0, abs(r - CoreRadius - 0.05 - t.g * 0.12));
+return RimColor * rim * 0.6;       // body stays black: absorbs light instead of glowing

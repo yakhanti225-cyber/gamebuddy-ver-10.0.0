@@ -1,0 +1,20 @@
+//--FUNCS--
+float Lum(float3 c){ return dot(c, float3(0.2126,0.7152,0.0722)); }
+//--BODY--
+float4 pore = MicroTex.Sample(MicroTexSampler, UV * MicroTiling);
+float cavity = lerp(1.0, pore.b, PoreDepth);
+// race: melanin darkens with a warm bias, undertone tints the thin areas
+float3 base = BaseTint * lerp(float3(1,1,1), float3(0.32,0.19,0.13), saturate(Melanin));
+float thin = 1.0 - ThicknessTex.Sample(ThicknessTexSampler, UV).r;
+base = lerp(base, base * Undertone * 1.6, thin * UndertoneAmount);
+// dual specular lobe: blend a tight and a broad roughness by the pore mask
+float rTight = saturate(RoughnessBase - 0.12);
+float rBroad = saturate(RoughnessBase + 0.10);
+float r = lerp(rBroad, rTight, pore.a * OilAmount);
+float wet = saturate(Wetness);
+Roughness = lerp(r, 0.14, wet * 0.85);
+Specular = 0.35 * cavity;
+Normal = normalize(float3((pore.rg * 2.0 - 1.0) * MicroStrength, 1.0));
+Scatter = ScatterColor * (0.35 + 0.65 * thin);
+Opacity = saturate(thin * ScatterAmount);
+return base * cavity * lerp(1.0, 0.86, wet);

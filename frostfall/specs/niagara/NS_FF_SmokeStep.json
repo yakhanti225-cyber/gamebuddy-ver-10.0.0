@@ -1,0 +1,210 @@
+{
+ "asset_id": "FF-VFX-011",
+ "system": "NS_FF_SmokeStep",
+ "thai_name": "ก้าวควันเงา",
+ "class_": "Rogue",
+ "element": "Darkness",
+ "gameplay_cue": "GameplayCue.FF.Rogue.SmokeStep",
+ "units": "preview metres, Y up, +X forward. Unreal = (x, z, y) * 100 cm",
+ "anim": {
+  "type": "step",
+  "notify_windup_s": 0.0,
+  "notify_active_s": 0.15,
+  "notify_contact_s": 0.45,
+  "end_s": 1.6
+ },
+ "sync": "ghost uses pose snapshot (PoseableMesh) at notify times",
+ "user_params": {
+  "User.Direction": "Vector",
+  "User.Severity": "Float 0..1",
+  "User.WeaponWeight": "Float 0..1",
+  "User.AttackSpeed": "Float (time scale)",
+  "User.SurfaceType": "Int",
+  "User.DensityScale": "Float"
+ },
+ "response_rules": {
+  "spawn_count": "base * DensityScale * lerp(0.7,1.3,Severity)",
+  "shake_and_debris": "* lerp(0.6,1.4,WeaponWeight)",
+  "playback": "AttackSpeed scales anticipation and trail only"
+ },
+ "effect_type": "EFT_FF_Combat",
+ "pooling": "AutoRelease",
+ "fixed_bounds_cm": [
+  -400,
+  -400,
+  -50,
+  500,
+  400,
+  400
+ ],
+ "significance": "distance to local view; own player first",
+ "cull_distance_cm": 6000,
+ "emitters": [
+  {
+   "emitter": "E00_Vanishsmoke",
+   "renderer": "Sprite",
+   "stage": "anticipation",
+   "sim": "CPU",
+   "start_s": 0.12,
+   "duration_s": 0.8,
+   "cull_priority": "standard",
+   "burst_count": 45,
+   "collision": "none",
+   "sprite_atlas_cell": 2,
+   "source_values": {
+    "count": 45,
+    "at": [
+     0,
+     0.8,
+     0
+    ],
+    "shape": "sphere",
+    "r": 0.45,
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "cone": 1,
+    "speed": [
+     0.15,
+     0.7
+    ],
+    "curl": 0.2,
+    "life": [
+     0.5,
+     0.8
+    ],
+    "size": [
+     0.2,
+     0.55
+    ],
+    "spr": 2,
+    "flip": 4,
+    "col": "#14131a",
+    "alpha": 0.85
+   }
+  },
+  {
+   "emitter": "E01_Afterimages",
+   "renderer": "PoseableMesh snapshot (not Niagara)",
+   "stage": "trail",
+   "sim": "CPU",
+   "start_s": 0.18,
+   "duration_s": 0.55,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 4,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "count": 4,
+    "to": [
+     2.45,
+     0,
+     -0.15
+    ],
+    "col": "#3d3a55"
+   }
+  },
+  {
+   "emitter": "E02_Passingcut",
+   "renderer": "Ribbon",
+   "stage": "contact",
+   "sim": "CPU",
+   "start_s": 0.42,
+   "duration_s": 0.16,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "path": {
+     "type": "line",
+     "a": [
+      1.0,
+      1.5,
+      0.5
+     ],
+     "b": [
+      2.35,
+      0.8,
+      -0.45
+     ],
+     "bend": 0.2,
+     "waves": 0
+    },
+    "width": 0.05,
+    "col": "#4b456b",
+    "core": "#c9c3ee",
+    "style": "sharp"
+   }
+  },
+  {
+   "emitter": "E03_Lightbend",
+   "renderer": "Sprite (refraction)",
+   "stage": "impact",
+   "sim": "CPU",
+   "start_s": 0.42,
+   "duration_s": 0.35,
+   "cull_priority": "cosmetic",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "at": [
+     1.7,
+     1.15,
+     0
+    ],
+    "r1": 0.9,
+    "amt": -0.045
+   }
+  },
+  {
+   "emitter": "E04_Arrivalwisps",
+   "renderer": "Sprite",
+   "stage": "residual",
+   "sim": "CPU",
+   "start_s": 0.45,
+   "duration_s": 0.9,
+   "cull_priority": "cosmetic",
+   "burst_count": 22,
+   "collision": "none",
+   "sprite_atlas_cell": 2,
+   "source_values": {
+    "count": 22,
+    "at": [
+     2.45,
+     0.1,
+     -0.15
+    ],
+    "shape": "disc",
+    "r": 0.35,
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "cone": 0.4,
+    "speed": [
+     0.3,
+     0.9
+    ],
+    "curl": 0.3,
+    "life": [
+     0.4,
+     0.8
+    ],
+    "size": [
+     0.12,
+     0.35
+    ],
+    "spr": 2,
+    "flip": 4,
+    "col": "#1b1924",
+    "alpha": 0.7
+   }
+  }
+ ],
+ "status": "Specification only. Not authored or tested in Unreal."
+}

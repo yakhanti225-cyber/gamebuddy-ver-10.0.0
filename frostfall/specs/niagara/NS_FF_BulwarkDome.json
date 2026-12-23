@@ -1,0 +1,208 @@
+{
+ "asset_id": "FF-VFX-023",
+ "system": "NS_FF_BulwarkDome",
+ "thai_name": "ปราการเกราะ",
+ "class_": "Tank",
+ "element": "Light",
+ "gameplay_cue": "GameplayCue.FF.Tank.BulwarkDome",
+ "units": "preview metres, Y up, +X forward. Unreal = (x, z, y) * 100 cm",
+ "anim": {
+  "type": "guard",
+  "notify_windup_s": 0.0,
+  "notify_active_s": 0.3,
+  "notify_contact_s": 0.5,
+  "end_s": 2.4
+ },
+ "sync": "block flash is driven by the damage-blocked cue at the hit location",
+ "user_params": {
+  "User.Direction": "Vector",
+  "User.Severity": "Float 0..1",
+  "User.WeaponWeight": "Float 0..1",
+  "User.AttackSpeed": "Float (time scale)",
+  "User.SurfaceType": "Int",
+  "User.DensityScale": "Float"
+ },
+ "response_rules": {
+  "spawn_count": "base * DensityScale * lerp(0.7,1.3,Severity)",
+  "shake_and_debris": "* lerp(0.6,1.4,WeaponWeight)",
+  "playback": "AttackSpeed scales anticipation and trail only"
+ },
+ "effect_type": "EFT_FF_Combat",
+ "pooling": "AutoRelease",
+ "fixed_bounds_cm": [
+  -400,
+  -400,
+  -50,
+  500,
+  400,
+  400
+ ],
+ "significance": "distance to local view; own player first",
+ "cull_distance_cm": 6000,
+ "emitters": [
+  {
+   "emitter": "E00_Groundsigilring",
+   "renderer": "Mesh (SM_FF_ShockRing)",
+   "stage": "anticipation",
+   "sim": "CPU",
+   "start_s": 0.1,
+   "duration_s": 0.45,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "at": [
+     0,
+     0.03,
+     0
+    ],
+    "r0": 1.8,
+    "r1": 1.35,
+    "w": 0.04,
+    "face": "y",
+    "col": "#d8b26a"
+   }
+  },
+  {
+   "emitter": "E01_Hexpanels",
+   "renderer": "Mesh (SM_FF_BarrierHex)",
+   "stage": "impact",
+   "sim": "CPU",
+   "start_s": 0.5,
+   "duration_s": 1.8,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "r": 1.35,
+    "col": "#b8914f",
+    "stagger": 0.018,
+    "hits": [
+     [
+      1.1,
+      1.1,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "emitter": "E02_Blockedhit",
+   "renderer": "Sprite",
+   "stage": "contact",
+   "sim": "CPU",
+   "start_s": 1.1,
+   "duration_s": 0.1,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": 15,
+   "source_values": {
+    "at": [
+     1.2,
+     1.1,
+     0.5
+    ],
+    "size": 0.7,
+    "spr": 15,
+    "col": "#ffe2a6"
+   }
+  },
+  {
+   "emitter": "E03_Deflectedshards",
+   "renderer": "Sprite",
+   "stage": "impact",
+   "sim": "CPU",
+   "start_s": 1.1,
+   "duration_s": 0.5,
+   "cull_priority": "standard",
+   "burst_count": 34,
+   "collision": "none",
+   "sprite_atlas_cell": 6,
+   "source_values": {
+    "count": 34,
+    "at": [
+     1.3,
+     1.1,
+     0.55
+    ],
+    "dir": [
+     0.8,
+     0.3,
+     0.4
+    ],
+    "cone": 0.6,
+    "speed": [
+     1,
+     3
+    ],
+    "g": -7,
+    "life": [
+     0.2,
+     0.45
+    ],
+    "size": [
+     0.03,
+     0.01
+    ],
+    "spr": 6,
+    "col": "#f2d495",
+    "add": true,
+    "spin": 8
+   }
+  },
+  {
+   "emitter": "E04_Settlinggrit",
+   "renderer": "Sprite",
+   "stage": "recovery",
+   "sim": "CPU",
+   "start_s": 0.5,
+   "duration_s": 1.2,
+   "cull_priority": "cosmetic",
+   "burst_count": 40,
+   "collision": "none",
+   "sprite_atlas_cell": 2,
+   "source_values": {
+    "count": 40,
+    "at": [
+     0,
+     0.05,
+     0
+    ],
+    "shape": "ring",
+    "r": 1.35,
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "cone": 0.2,
+    "speed": [
+     0.1,
+     0.5
+    ],
+    "g": -0.5,
+    "life": [
+     0.6,
+     1.1
+    ],
+    "size": [
+     0.1,
+     0.3
+    ],
+    "spr": 2,
+    "flip": 4,
+    "col": "#7b6e5a",
+    "alpha": 0.55
+   }
+  }
+ ],
+ "status": "Specification only. Not authored or tested in Unreal."
+}

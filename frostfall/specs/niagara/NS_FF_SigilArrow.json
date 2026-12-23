@@ -1,0 +1,257 @@
+{
+ "asset_id": "FF-VFX-021",
+ "system": "NS_FF_SigilArrow",
+ "thai_name": "ศรอักขระ",
+ "class_": "ArcaneArcher",
+ "element": "Arcane",
+ "gameplay_cue": "GameplayCue.FF.ArcaneArcher.SigilArrow",
+ "units": "preview metres, Y up, +X forward. Unreal = (x, z, y) * 100 cm",
+ "anim": {
+  "type": "bow",
+  "notify_windup_s": 0.0,
+  "notify_active_s": 0.65,
+  "notify_contact_s": 0.75,
+  "end_s": 2.0
+ },
+ "sync": "delayed detonation is a second cue from gameplay",
+ "user_params": {
+  "User.Direction": "Vector",
+  "User.Severity": "Float 0..1",
+  "User.WeaponWeight": "Float 0..1",
+  "User.AttackSpeed": "Float (time scale)",
+  "User.SurfaceType": "Int",
+  "User.DensityScale": "Float"
+ },
+ "response_rules": {
+  "spawn_count": "base * DensityScale * lerp(0.7,1.3,Severity)",
+  "shake_and_debris": "* lerp(0.6,1.4,WeaponWeight)",
+  "playback": "AttackSpeed scales anticipation and trail only"
+ },
+ "effect_type": "EFT_FF_Combat",
+ "pooling": "AutoRelease",
+ "fixed_bounds_cm": [
+  -400,
+  -400,
+  -50,
+  500,
+  400,
+  400
+ ],
+ "significance": "distance to local view; own player first",
+ "cull_distance_cm": 6000,
+ "emitters": [
+  {
+   "emitter": "E00_Waypointsigils",
+   "renderer": "Sprite",
+   "stage": "anticipation",
+   "sim": "CPU",
+   "start_s": 0.2,
+   "duration_s": 1.0,
+   "cull_priority": "standard",
+   "burst_count": 3,
+   "collision": "none",
+   "sprite_atlas_cell": [
+    12,
+    12,
+    12
+   ],
+   "source_values": {
+    "path": {
+     "type": "line",
+     "a": [
+      0.7,
+      1.4,
+      0
+     ],
+     "b": [
+      1.5,
+      1.25,
+      0
+     ],
+     "bend": 0.0,
+     "waves": 0
+    },
+    "count": 3,
+    "spr": [
+     12,
+     12,
+     12
+    ],
+    "size": 0.42,
+    "col": "#9a7de0",
+    "stagger": 0.12,
+    "face": "x"
+   }
+  },
+  {
+   "emitter": "E01_Stringweave",
+   "renderer": "Sprite",
+   "stage": "anticipation",
+   "sim": "CPU",
+   "start_s": 0.15,
+   "duration_s": 0.55,
+   "cull_priority": "cosmetic",
+   "burst_count": 36,
+   "collision": "none",
+   "sprite_atlas_cell": 0,
+   "source_values": {
+    "count": 36,
+    "at": [
+     0.42,
+     0.85,
+     0
+    ],
+    "shape": "line",
+    "to": [
+     0.42,
+     1.95,
+     0
+    ],
+    "attract": [
+     0.55,
+     1.4,
+     0
+    ],
+    "life": [
+     0.2,
+     0.4
+    ],
+    "size": [
+     0.025,
+     0.008
+    ],
+    "spr": 0,
+    "col": "#b79cff",
+    "add": true
+   }
+  },
+  {
+   "emitter": "E02_Energybolt",
+   "renderer": "Ribbon",
+   "stage": "trail",
+   "sim": "CPU",
+   "start_s": 0.75,
+   "duration_s": 0.2,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "path": {
+     "type": "line",
+     "a": [
+      0.55,
+      1.4,
+      0
+     ],
+     "b": [
+      2.2,
+      1.15,
+      0
+     ],
+     "bend": 0.0,
+     "waves": 0
+    },
+    "width": 0.13,
+    "col": "#4d2f9c",
+    "core": "#e4d6ff",
+    "style": "sharp"
+   }
+  },
+  {
+   "emitter": "E03_Pathmemory",
+   "renderer": "Ribbon",
+   "stage": "residual",
+   "sim": "CPU",
+   "start_s": 0.85,
+   "duration_s": 0.8,
+   "cull_priority": "cosmetic",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "a": [
+     0.55,
+     1.4,
+     0
+    ],
+    "b": [
+     1.7,
+     1.18,
+     0
+    ],
+    "turns": 1.5,
+    "r": 0.08,
+    "w": 0.012,
+    "col": "#8b6ddb",
+    "strands": 3
+   }
+  },
+  {
+   "emitter": "E04_Sealstamp",
+   "renderer": "DecalComponent",
+   "stage": "contact",
+   "sim": "CPU",
+   "start_s": 0.87,
+   "duration_s": 0.75,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": 12,
+   "source_values": {
+    "at": [
+     1.7,
+     1.15,
+     0
+    ],
+    "size": 0.9,
+    "spr": 12,
+    "col": "#a88cf0",
+    "add": true,
+    "face": "x",
+    "spin": -4
+   }
+  },
+  {
+   "emitter": "E05_Sealburst",
+   "renderer": "Sprite",
+   "stage": "impact",
+   "sim": "CPU",
+   "start_s": 1.3,
+   "duration_s": 0.5,
+   "cull_priority": "standard",
+   "burst_count": 40,
+   "collision": "none",
+   "sprite_atlas_cell": 9,
+   "source_values": {
+    "count": 40,
+    "at": [
+     1.7,
+     1.15,
+     0
+    ],
+    "shape": "ring",
+    "r": 0.4,
+    "face": "x",
+    "radial": true,
+    "speed": [
+     1,
+     2
+    ],
+    "drag": 3,
+    "life": [
+     0.2,
+     0.45
+    ],
+    "size": [
+     0.08,
+     0.02
+    ],
+    "spr": 9,
+    "col": "#cbb6ff",
+    "add": true
+   }
+  }
+ ],
+ "status": "Specification only. Not authored or tested in Unreal."
+}

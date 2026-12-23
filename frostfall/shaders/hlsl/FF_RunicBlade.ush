@@ -1,0 +1,11 @@
+//--FUNCS--
+float Pulse(float x, float w){ return saturate(1.0 - abs(frac(x) - 0.5) / w); }
+//--BODY--
+float4 rn = RuneTex.Sample(RuneTexSampler, UV);                 // r=groove g=glyph b=order
+float front = Pulse(rn.b - Time * FlowSpeed, 0.18);
+float hit = saturate(ChargeLevel);
+float lit = rn.g * (0.12 + front * 0.88) * hit + rn.r * front * hit * 0.35;
+Emissive = EnergyColor * lit * EmissiveIntensity;
+Metallic = 1.0 - rn.g * 0.6;
+Roughness = lerp(0.32, 0.7, rn.r);
+return SteelColor * (1.0 - rn.r * 0.55);

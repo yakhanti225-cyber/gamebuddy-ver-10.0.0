@@ -1,0 +1,236 @@
+{
+ "asset_id": "FF-VFX-020",
+ "system": "NS_FF_Splinterfall",
+ "thai_name": "สายธนูสะท้าน",
+ "class_": "Archer",
+ "element": "Physical",
+ "gameplay_cue": "GameplayCue.FF.Archer.Splinterfall",
+ "units": "preview metres, Y up, +X forward. Unreal = (x, z, y) * 100 cm",
+ "anim": {
+  "type": "bow",
+  "notify_windup_s": 0.0,
+  "notify_active_s": 0.55,
+  "notify_contact_s": 0.65,
+  "end_s": 1.6
+ },
+ "sync": "hum amplitude = draw strength",
+ "user_params": {
+  "User.Direction": "Vector",
+  "User.Severity": "Float 0..1",
+  "User.WeaponWeight": "Float 0..1",
+  "User.AttackSpeed": "Float (time scale)",
+  "User.SurfaceType": "Int",
+  "User.DensityScale": "Float"
+ },
+ "response_rules": {
+  "spawn_count": "base * DensityScale * lerp(0.7,1.3,Severity)",
+  "shake_and_debris": "* lerp(0.6,1.4,WeaponWeight)",
+  "playback": "AttackSpeed scales anticipation and trail only"
+ },
+ "effect_type": "EFT_FF_Combat",
+ "pooling": "AutoRelease",
+ "fixed_bounds_cm": [
+  -400,
+  -400,
+  -50,
+  500,
+  400,
+  400
+ ],
+ "significance": "distance to local view; own player first",
+ "cull_distance_cm": 6000,
+ "emitters": [
+  {
+   "emitter": "E00_Stringhum",
+   "renderer": "Ribbon",
+   "stage": "anticipation",
+   "sim": "CPU",
+   "start_s": 0.3,
+   "duration_s": 0.65,
+   "cull_priority": "standard",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "at": [
+     0.42,
+     1.4,
+     0
+    ],
+    "h": 1.1,
+    "amp": 0.07,
+    "col": "#f0e6d0"
+   }
+  },
+  {
+   "emitter": "E01_Heavyarrow",
+   "renderer": "Mesh (SM_FF_ArrowShaft)",
+   "stage": "trail",
+   "sim": "CPU",
+   "start_s": 0.65,
+   "duration_s": 0.16,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "a": [
+     0.55,
+     1.4,
+     0
+    ],
+    "b": [
+     1.75,
+     1.15,
+     0
+    ],
+    "stick": 0.8
+   }
+  },
+  {
+   "emitter": "E02_Draftline",
+   "renderer": "Ribbon",
+   "stage": "trail",
+   "sim": "CPU",
+   "start_s": 0.65,
+   "duration_s": 0.2,
+   "cull_priority": "cosmetic",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "path": {
+     "type": "line",
+     "a": [
+      0.55,
+      1.4,
+      0
+     ],
+     "b": [
+      1.7,
+      1.16,
+      0
+     ],
+     "bend": 0.0,
+     "waves": 0
+    },
+    "width": 0.05,
+    "col": "#8b8f94",
+    "core": "#e8e8e8",
+    "style": "thin"
+   }
+  },
+  {
+   "emitter": "E03_Woodsplinters",
+   "renderer": "Sprite",
+   "stage": "impact",
+   "sim": "CPU",
+   "start_s": 0.81,
+   "duration_s": 0.7,
+   "cull_priority": "standard",
+   "burst_count": 36,
+   "collision": "CPU plane/scene depth",
+   "sprite_atlas_cell": 6,
+   "source_values": {
+    "count": 36,
+    "at": [
+     1.7,
+     1.15,
+     0
+    ],
+    "dir": [
+     -0.7,
+     0.4,
+     0
+    ],
+    "cone": 0.6,
+    "speed": [
+     1,
+     3.5
+    ],
+    "g": -9.8,
+    "life": [
+     0.35,
+     0.65
+    ],
+    "size": [
+     0.05,
+     0.04
+    ],
+    "spr": 6,
+    "col": "#9a7144",
+    "spin": 12,
+    "bounce": 0.2
+   }
+  },
+  {
+   "emitter": "E04_Fletching",
+   "renderer": "Sprite",
+   "stage": "residual",
+   "sim": "CPU",
+   "start_s": 0.81,
+   "duration_s": 0.75,
+   "cull_priority": "cosmetic",
+   "burst_count": 10,
+   "collision": "none",
+   "sprite_atlas_cell": 8,
+   "source_values": {
+    "count": 10,
+    "at": [
+     1.7,
+     1.15,
+     0
+    ],
+    "dir": [
+     -0.5,
+     0.7,
+     0
+    ],
+    "cone": 0.8,
+    "speed": [
+     0.4,
+     1.2
+    ],
+    "g": -1.5,
+    "drag": 3,
+    "curl": 0.2,
+    "life": [
+     0.6,
+     0.75
+    ],
+    "size": [
+     0.07,
+     0.07
+    ],
+    "spr": 8,
+    "col": "#cfc6b4",
+    "spin": 4
+   }
+  },
+  {
+   "emitter": "E05_Puncturering",
+   "renderer": "Mesh (SM_FF_ShockRing)",
+   "stage": "contact",
+   "sim": "CPU",
+   "start_s": 0.81,
+   "duration_s": 0.14,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "at": [
+     1.7,
+     1.15,
+     0
+    ],
+    "r0": 0.03,
+    "r1": 0.35,
+    "w": 0.025,
+    "face": "x",
+    "col": "#ffe4c0"
+   }
+  }
+ ],
+ "status": "Specification only. Not authored or tested in Unreal."
+}

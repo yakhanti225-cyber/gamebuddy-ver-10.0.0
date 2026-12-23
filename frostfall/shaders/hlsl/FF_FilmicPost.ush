@@ -1,0 +1,17 @@
+//--FUNCS--
+float Luma(float3 c){ return dot(c, float3(0.2126,0.7152,0.0722)); }
+//--BODY--
+// runs before the engine tonemapper (HDR input)
+float3 c = SceneColor.rgb;
+float l = Luma(c);
+float3 cool = lerp(float3(1,1,1), ShadowTint, 1.0 - smoothstep(0.02, 0.35, l));
+float3 warm = lerp(float3(1,1,1), HighlightTint, smoothstep(0.35, 1.2, l));
+c *= cool * warm;
+c = lerp(Luma(c).xxx, c, Saturation);
+float2 p = UV - 0.5;
+float v = smoothstep(0.25, 0.75, length(p));
+c = lerp(c, c * float3(0.55,0.06,0.04), saturate(DamageAmount * v));
+// impact frame: brief high-contrast monochrome, scaled by the player's flash setting
+float mono = smoothstep(0.12, 0.22, Luma(c));
+c = lerp(c, mono.xxx * 0.9, saturate(ImpactFrame * FlashIntensity));
+return c * (1.0 - v * Vignette);

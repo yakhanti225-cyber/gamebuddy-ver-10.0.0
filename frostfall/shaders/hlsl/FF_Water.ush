@@ -1,0 +1,21 @@
+//--FUNCS--
+float2 Wave(float2 p, float2 dir, float len, float amp, float t){
+  float k = 6.2831853 / len;
+  return dir * cos(dot(dir, p) * k - sqrt(981.0 * k) * t) * amp * k;
+}
+//--BODY--
+float2 p = WorldPos.xy;
+float2 w = normalize(WindDir.xy + float2(1e-3, 0));
+float2 slope = Wave(p, w, 420.0, 6.0, Time) + Wave(p, normalize(w + float2(0.6,-0.4)), 190.0, 2.4, Time)
+             + Wave(p, normalize(w + float2(-0.3,0.8)), 85.0, 0.9, Time);
+float4 det = DetailTex.Sample(DetailTexSampler, p / 240.0 + w * Time * 0.03);
+Normal = normalize(float3(-slope * WaveStrength + (det.rg * 2.0 - 1.0) * 0.25, 1.0));
+// DepthDiff = SceneDepth - PixelDepth, gives absorption and shoreline
+float depth = max(DepthDiff, 0.0);
+float shore = 1.0 - saturate(depth / FoamWidthCm);
+float foam = saturate((shore * 1.6 + det.b * 0.7 - 1.0) * 3.0);
+Opacity = saturate(depth / 18.0);
+Roughness = lerp(0.04, 0.7, foam);
+Scattering = ScatterColor * 0.0025;
+Absorption = AbsorbColor * 0.012;
+return lerp(float3(0.01,0.02,0.025), float3(0.75,0.78,0.8), foam);

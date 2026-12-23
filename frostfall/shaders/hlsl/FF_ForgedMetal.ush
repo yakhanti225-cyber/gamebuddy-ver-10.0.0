@@ -1,0 +1,17 @@
+//--FUNCS--
+float Edge(float c, float n, float amt){ return saturate((c * 2.0 - 1.0 + amt) * 3.0 + (n - 0.5) * 2.0); }
+//--BODY--
+float4 m = MetalTex.Sample(MetalTexSampler, UV * Tiling);      // rg=hammer normal b=grime a=scratch
+float curv = CurvatureTex.Sample(CurvatureTexSampler, UV).r;    // bake per mesh; 0.5 = flat
+float worn = Edge(curv, m.a, EdgeWear);
+float grime = saturate((m.b - 0.45) * 3.0 * GrimeAmount) * (1.0 - worn);
+float3 base = lerp(MetalColor * 0.55, MetalColor, saturate(worn + 0.35));
+base = lerp(base, GrimeColor, grime);
+Metallic = 1.0 - grime * 0.85;
+float r = lerp(RoughnessBase + m.a * 0.18, 0.24, worn);
+r = lerp(r, 0.82, grime);
+// rain beads stay on grime, sheet off polished edges
+float bead = smoothstep(0.62, 0.7, m.b) * saturate(Wetness);
+Roughness = lerp(r, 0.07, max(bead, Wetness * 0.45));
+Normal = normalize(float3((m.rg * 2.0 - 1.0) * HammerStrength, 1.0));
+return base;

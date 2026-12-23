@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frostfall VFX Batch 01</title>
+<meta name="claude:search" content="Mobile preview of game visual effects and material shaders in a dark medieval fantasy style. Rotate the camera, replay effects in slow motion or frame by frame, toggle layers, and compare shaders and quality tiers. It is a browser approximation, not an Unreal Engine render.">
+<style>
+:root{--bg:#0d0f13;--card:#171b22;--line:#2b313c;--ink:#e7e3da;--mute:#98a0ac;--gold:#c9a25c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Noto Sans Thai",sans-serif}
+header{padding:8px 12px;border-bottom:1px solid var(--line)}
+h1{margin:0;font:700 17px Georgia,serif;letter-spacing:.06em;color:var(--gold)}
+.warn{font-size:12px;color:#e0b070}
+#stage{position:sticky;top:0;z-index:2;background:#000}
+canvas{display:block;width:100%;height:52vh;touch-action:none}
+#hud{position:absolute;left:8px;top:6px;font:11px/1.35 ui-monospace,monospace;color:#dfe5ee;background:#0009;padding:4px 7px;border-radius:6px;pointer-events:none;white-space:pre}
+#abl{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:space-around;font-size:12px;pointer-events:none;text-shadow:0 0 4px #000}
+.bar,.tabs{display:flex;gap:6px;padding:8px 10px;flex-wrap:wrap;align-items:center}
+button,select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font:inherit;min-height:40px}
+button.on{border-color:var(--gold);color:var(--gold)}
+select{flex:1;min-width:130px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+label{display:block;font-size:12px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:4px 12px 10px}
+section{border-top:1px solid var(--line);padding:4px 0}
+h2{font-size:13px;color:var(--gold);margin:8px 12px 2px}
+.layer{display:flex;gap:8px;align-items:center;padding:4px 12px;font-size:13px}
+.layer small{color:var(--mute);margin-left:auto}
+#info{padding:4px 12px 40px;font-size:13px;color:var(--mute)}
+#err{color:#ff9a9a;white-space:pre-wrap;padding:0 12px;font-size:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>FROSTFALL · Batch 01</h1><div class="warn">พรีวิว WebGL บนเบราว์เซอร์ — ไม่ใช่ภาพเรนเดอร์จาก Unreal Engine · ตัวละครเป็นหุ่นแทน ไม่ใช่โมเดล/แอนิเมชันจริง</div></header>
+<div id="stage"><canvas id="c"></canvas><div id="hud"></div><div id="abl"></div></div>
+<div class="tabs"><button id="tabV" class="on">VFX 24</button><button id="tabS">Shader 12</button><button id="tabT">Texture</button></div>
+<div id="err"></div>
+
+<div id="pv">
+ <div class="bar"><button id="prev">‹</button><select id="fx"></select><button id="next">›</button></div>
+ <div class="bar"><button id="replay">↻ เล่นซ้ำ</button><button id="play">⏸ หยุด</button><button id="back">◀ 1f</button><button id="fwd">1f ▶</button>
+  <select id="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option><option value="0.1">0.1×</option></select></div>
+ <div class="grid" style="grid-template-columns:1fr"><label>ไทม์ไลน์ <span id="tl"></span><input type="range" id="time" min="0" max="1" step="0.001"></label></div>
+ <section><h2>สภาพแสง / พื้นหลัง / อากาศ</h2>
+  <div class="bar"><select id="light"></select><select id="bg"></select></div>
+  <div class="grid"><label>เปียก (Wetness)<input type="range" id="wet" min="0" max="1" step=".01" value="0"></label><label>หิมะสะสม<input type="range" id="snow" min="0" max="1" step=".01" value="0"></label>
+  <label>ฝน<input type="range" id="rain" min="0" max="1" step=".01" value="0"></label><label>หิมะตก<input type="range" id="fall" min="0" max="1" step=".01" value="0"></label></div></section>
+ <section><h2>คุณภาพและการมองเห็น</h2>
+  <div class="bar"><select id="tier"></select><select id="tierB"></select></div>
+  <div class="bar"><button id="other">มุมมอง: เอฟเฟกต์ของเรา</button></div>
+  <div class="grid"><label>Particle density<input type="range" id="dens" min="0.1" max="2" step=".05" value="1"></label><label>Screen shake<input type="range" id="shake" min="0" max="1" step=".05" value="1"></label>
+  <label>Flash intensity<input type="range" id="flash" min="0" max="1" step=".05" value="1"></label><label>ความหนักอาวุธ / ความรุนแรง<input type="range" id="power" min="0" max="1" step=".05" value="0.5"></label></div></section>
+ <section><h2>Layer (แตะเพื่อเปิด/ปิด)</h2><div id="layers"></div></section>
+ <div id="info"></div>
+</div>
+
+<div id="ps" hidden>
+ <div class="bar"><select id="mat"></select><button id="cmp" class="on">เปรียบเทียบ A|B</button></div>
+ <div class="bar"><select id="mlight"></select></div>
+ <div class="grid" id="params"></div>
+ <div id="minfo" style="padding:4px 12px 40px;font-size:13px;color:var(--mute)"></div>
+</div>
+
+<div id="pt" hidden><div class="grid" id="texgrid"></div></div>
+<script>/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

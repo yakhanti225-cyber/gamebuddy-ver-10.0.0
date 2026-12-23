@@ -1,0 +1,67 @@
+# Name | behaviour that makes it a separate master (entries marked * are Batch 01)
+[Character:12]
+FF_Skin*|layered skin: scatter thickness, micro pores, dual lobe, race melanin/undertone
+FF_Eye*|cornea refraction, iris depth, tear line
+FF_Hair*|anisotropic strand lighting with backlit transmission
+FF_Fabric*|cloth sheen with fibre-scale soak and snow catch
+FF_Fur|shell layers with root-to-tip occlusion and wind combing
+FF_ScaleSkin|overlapping scales with per-scale tilt and gap scatter
+FF_Teeth|enamel translucency with gum wetness gradient
+FF_Nail_Horn|growth-ring anisotropy and tip translucency
+FF_BodyPaint|pigment in pores, cracking and wear along joint flex masks
+FF_BloodSweat|runtime paint mask: flow down gravity, clot and dry over time
+FF_WingMembrane|two-sided thin sheet with vein shadow transmission
+FF_Lash_Brow|sub-pixel strands with coverage-preserving mip alpha
+[Armor & Weapon:10]
+FF_ForgedMetal*|curvature edge wear, hammer normal, grime that blocks metalness
+FF_RunicBlade*|sequenced energy flow through carved grooves
+FF_TooledLeather|compression creases darken and polish with use
+FF_Chainmail|analytic ring coverage with see-through and moving glints
+FF_LacqueredWood|clear coat over grain with chips to bare wood
+FF_Gemstone|internal facet reflection with dispersion in opaque pass
+FF_EnamelPlate|painted layer flaking to steel with rim rust
+FF_BoneIvory|porous subsurface with stained crevices
+FF_HeatForged|temper colours and glow driven by a heat value
+FF_BowstringCord|twisted fibre tangent and vibration offset
+[Environment:12]
+FF_TerrainSnow*|height blended soil, rock, snow and footprint compression
+FF_Water*|Gerstner-style normals, depth absorption, shoreline foam
+FF_Foliage|two-sided leaves with hierarchical wind response
+FF_Bark|parallax ridges with directional moss growth
+FF_MossGrowth|growth mask spreading from moisture and shade
+FF_IceSurface|layered parallax cracks with trapped bubbles
+FF_Lava|flowmap crust that splits to reveal molten core
+FF_CliffTriplanar|world projection with strata continuity
+FF_Masonry|parallax mortar depth with damp rising from ground
+FF_Cobweb_Banner|translucent wind cloth with tear mask
+FF_CloudShadow|light function scrolling with central wind
+FF_DynamicDecal|mesh decal with age, wetness and fade parameters
+[Weather & Surface:8]
+FF_WetPuddle*|porosity darkening, puddle pooling, raindrop ripples
+FF_SnowCap|vertex displaced accumulation on upward faces
+FF_RainStreaks|gravity-aligned running droplets on vertical surfaces
+FF_Drip|beads forming at low edges then detaching
+FF_Footprint|render target stamping with rim push-up in mud or snow
+FF_FrostRime|crystal fingers growing inward from edges
+FF_DustSettle|dust accumulation removed by contact masks
+FF_BreathMist|short lived vapour volume advected by wind
+[Magic & Energy:12]
+FF_Flame*|domain warped flame with heat ramp
+FF_VoidDistort*|occluding core with lensing edge
+FF_IceForm|growth front that solidifies behind it
+FF_ArcElectric|branch mask with stepped re-strike timing
+FF_WindShear|near invisible refraction bands following flow
+FF_EarthFracture|cracks propagating from impact with inner heat
+FF_LiquidSpell|refractive ribbon with surface tension rim
+FF_HolyFibre|soft thread bundles with travelling pulses
+FF_ArcaneGlyph|SDF glyph assembly stroke by stroke
+FF_NatureVine|procedural growth with leaf unfurl
+FF_HexBarrier|cell reveal and local hit ripples
+FF_Afterimage|frozen pose dissolve with screen-door coverage
+[Post-processing:6]
+FF_FilmicPost*|split tone grade, damage edge, accessibility-scaled impact frame
+FF_Underwater|depth fog, caustics and surface waterline
+FF_Frostbite|screen edge ice tied to cold status
+FF_HeatHaze|depth-masked screen refraction near heat sources
+FF_LightningFlash|exposure-safe flash with flash-intensity clamp
+FF_StealthVeil|edge-only desaturation and refraction for the local player

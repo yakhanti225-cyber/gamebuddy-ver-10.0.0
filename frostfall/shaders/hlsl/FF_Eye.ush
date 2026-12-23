@@ -1,0 +1,22 @@
+//--FUNCS--
+float2 Refract(float2 p, float3 viewTS, float depth, float ior){
+  float3 n = normalize(float3(p * 1.6, sqrt(saturate(1.0 - dot(p,p) * 2.56))));
+  float3 r = refract(-viewTS, n, 1.0 / ior);
+  return p + r.xy / max(-r.z, 0.2) * depth;
+}
+//--BODY--
+float2 p = UV - 0.5;
+float d = length(p);
+float iris = 1.0 - smoothstep(IrisRadius - 0.008, IrisRadius + 0.008, d);
+float2 q = lerp(p, Refract(p, normalize(ViewTS), IrisDepth, IOR), iris);
+float rq = length(q) / max(IrisRadius, 0.01);
+float ang = atan2(q.y, q.x) / 6.2831853 + 0.5;
+float fib = IrisTex.Sample(IrisTexSampler, float2(ang, rq * 0.5)).r;
+float pupil = 1.0 - smoothstep(PupilSize - 0.04, PupilSize + 0.04, rq);
+float limbal = smoothstep(0.72, 1.0, rq);
+float3 irisCol = IrisColor * (0.35 + fib) * lerp(1.0, 0.25, limbal) * (1.0 - pupil);
+float3 sclera = float3(0.62,0.58,0.55) * (1.0 - 0.35 * smoothstep(0.2, 0.5, d));
+float tear = smoothstep(0.030, 0.0, abs(p.y + 0.27 - p.x * p.x * 0.6)) * TearAmount;
+Roughness = lerp(lerp(0.22, 0.04, iris), 0.02, tear);
+Specular = 0.5 + 0.5 * tear;
+return lerp(sclera, irisCol, iris);

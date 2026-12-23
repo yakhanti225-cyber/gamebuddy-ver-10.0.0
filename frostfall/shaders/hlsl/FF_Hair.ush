@@ -1,0 +1,14 @@
+//--FUNCS--
+float Hash(float n){ return frac(sin(n * 91.3458) * 47453.5453); }
+//--BODY--
+float4 h = StrandTex.Sample(StrandTexSampler, UV * float2(StrandTiling, 1.0));
+float id = h.g;
+float3 col = lerp(RootColor, TipColor, smoothstep(0.1, 0.95, UV.y));
+col *= 0.75 + 0.5 * id;
+// strand-to-strand tangent jitter breaks the band highlight (anisotropy)
+Tangent = normalize(float3((h.b - 0.5) * TangentJitter, 1.0, (id - 0.5) * TangentJitter));
+Roughness = saturate(RoughnessBase + (Hash(id) - 0.5) * 0.15 - Wetness * 0.18);
+Specular = 0.45;
+Backlit = Transmission * (1.0 - h.r * 0.5);
+OpacityMask = h.a;
+return col * lerp(1.0, 0.62, saturate(Wetness));

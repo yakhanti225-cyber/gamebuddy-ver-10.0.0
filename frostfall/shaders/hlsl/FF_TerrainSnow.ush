@@ -1,0 +1,23 @@
+//--FUNCS--
+float HeightBlend(float hA, float hB, float t, float k){
+  float a = hA + (1.0 - t), b = hB + t;
+  float m = max(a, b) - k;
+  float wa = max(a - m, 0.0), wb = max(b - m, 0.0);
+  return wb / max(wa + wb, 1e-4);
+}
+//--BODY--
+float2 uv = WorldPos.xy / TileSizeCm;
+float4 soil = SoilTex.Sample(SoilTexSampler, uv);               // rgb=albedo a=height
+float4 rock = RockTex.Sample(RockTexSampler, uv * 0.47);
+float slope = 1.0 - saturate(NormalWS.z);
+float wr = HeightBlend(soil.a, rock.a, saturate(slope * 2.2), 0.12);
+float3 col = lerp(soil.rgb, rock.rgb, wr);
+float h = lerp(soil.a, rock.a, wr);
+// snow fills cavities first, footprints (RT mask) compress it
+float snowT = saturate(Snow * 1.4 - slope * 1.2) * (1.0 - Footprint * 0.85);
+float ws = HeightBlend(h, 0.55, snowT, 0.08) * step(0.001, snowT);
+float glint = step(0.985, frac(sin(dot(floor(uv * 512.0), float2(12.9898,78.233))) * 43758.5453));
+col = lerp(col, float3(0.62,0.67,0.76) * (0.8 + 0.4 * h) - Footprint * 0.12, ws);
+Roughness = lerp(lerp(0.88, 0.74, wr), 0.55 - glint * 0.4, ws);
+Height = lerp(h, 0.55, ws);
+return col;

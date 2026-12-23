@@ -1,0 +1,303 @@
+{
+ "asset_id": "FF-VFX-017",
+ "system": "NS_FF_WokFlare",
+ "thai_name": "กระทะเพลิงเครื่องเทศ",
+ "class_": "Chef",
+ "element": "Fire",
+ "gameplay_cue": "GameplayCue.FF.Chef.WokFlare",
+ "units": "preview metres, Y up, +X forward. Unreal = (x, z, y) * 100 cm",
+ "anim": {
+  "type": "toss",
+  "notify_windup_s": 0.0,
+  "notify_active_s": 0.35,
+  "notify_contact_s": 0.55,
+  "end_s": 2.0
+ },
+ "sync": "food buff applies on serve cue, not on flare",
+ "user_params": {
+  "User.Direction": "Vector",
+  "User.Severity": "Float 0..1",
+  "User.WeaponWeight": "Float 0..1",
+  "User.AttackSpeed": "Float (time scale)",
+  "User.SurfaceType": "Int",
+  "User.DensityScale": "Float"
+ },
+ "response_rules": {
+  "spawn_count": "base * DensityScale * lerp(0.7,1.3,Severity)",
+  "shake_and_debris": "* lerp(0.6,1.4,WeaponWeight)",
+  "playback": "AttackSpeed scales anticipation and trail only"
+ },
+ "effect_type": "EFT_FF_Combat",
+ "pooling": "AutoRelease",
+ "fixed_bounds_cm": [
+  -400,
+  -400,
+  -50,
+  500,
+  400,
+  400
+ ],
+ "significance": "distance to local view; own player first",
+ "cull_distance_cm": 6000,
+ "emitters": [
+  {
+   "emitter": "E00_Panheat",
+   "renderer": "Sprite",
+   "stage": "anticipation",
+   "sim": "CPU",
+   "start_s": 0.05,
+   "duration_s": 0.5,
+   "cull_priority": "cosmetic",
+   "burst_count": 30,
+   "collision": "none",
+   "sprite_atlas_cell": 2,
+   "source_values": {
+    "count": 30,
+    "at": [
+     0.55,
+     1.0,
+     0
+    ],
+    "shape": "disc",
+    "r": 0.22,
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "cone": 0.2,
+    "speed": [
+     0.4,
+     1
+    ],
+    "life": [
+     0.15,
+     0.35
+    ],
+    "size": [
+     0.1,
+     0.03
+    ],
+    "spr": 2,
+    "flip": 4,
+    "col": "#ff9b35",
+    "add": true
+   }
+  },
+  {
+   "emitter": "E01_Flaretongue",
+   "renderer": "Sprite",
+   "stage": "contact",
+   "sim": "CPU",
+   "start_s": 0.55,
+   "duration_s": 0.55,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 60,
+   "collision": "none",
+   "sprite_atlas_cell": 2,
+   "source_values": {
+    "count": 60,
+    "at": [
+     0.6,
+     1.05,
+     0
+    ],
+    "shape": "disc",
+    "r": 0.2,
+    "dir": [
+     0.35,
+     1,
+     0
+    ],
+    "cone": 0.2,
+    "speed": [
+     1.8,
+     3.6
+    ],
+    "drag": 3,
+    "curl": 0.12,
+    "life": [
+     0.25,
+     0.55
+    ],
+    "size": [
+     0.28,
+     0.08
+    ],
+    "spr": 2,
+    "flip": 4,
+    "col": "#e8821e",
+    "col2": "#8a1c04",
+    "add": true,
+    "alpha": 0.45
+   }
+  },
+  {
+   "emitter": "E02_Tossedmorsels",
+   "renderer": "Sprite",
+   "stage": "trail",
+   "sim": "CPU",
+   "start_s": 0.55,
+   "duration_s": 0.9,
+   "cull_priority": "standard",
+   "burst_count": 16,
+   "collision": "none",
+   "sprite_atlas_cell": 6,
+   "source_values": {
+    "count": 16,
+    "at": [
+     0.6,
+     1.1,
+     0
+    ],
+    "dir": [
+     0.1,
+     1,
+     0
+    ],
+    "cone": 0.2,
+    "speed": [
+     2.6,
+     3.6
+    ],
+    "g": -8,
+    "life": [
+     0.6,
+     0.85
+    ],
+    "size": [
+     0.045,
+     0.045
+    ],
+    "spr": 6,
+    "col": "#b56b2c",
+    "spin": 9
+   }
+  },
+  {
+   "emitter": "E03_Chiliflakes",
+   "renderer": "Sprite",
+   "stage": "impact",
+   "sim": "CPU",
+   "start_s": 0.6,
+   "duration_s": 1.1,
+   "cull_priority": "standard",
+   "burst_count": 70,
+   "collision": "none",
+   "sprite_atlas_cell": 8,
+   "source_values": {
+    "count": 70,
+    "at": [
+     0.75,
+     1.5,
+     0
+    ],
+    "shape": "sphere",
+    "r": 0.2,
+    "radial": true,
+    "speed": [
+     0.5,
+     1.8
+    ],
+    "g": -2.5,
+    "drag": 2.4,
+    "curl": 0.12,
+    "life": [
+     0.6,
+     1.0
+    ],
+    "size": [
+     0.02,
+     0.015
+    ],
+    "spr": 8,
+    "col": "#c4341c",
+    "spin": 8
+   }
+  },
+  {
+   "emitter": "E04_Herbdust",
+   "renderer": "Sprite",
+   "stage": "residual",
+   "sim": "CPU",
+   "start_s": 0.68,
+   "duration_s": 1.2,
+   "cull_priority": "cosmetic",
+   "burst_count": 45,
+   "collision": "none",
+   "sprite_atlas_cell": 0,
+   "source_values": {
+    "count": 45,
+    "at": [
+     0.85,
+     1.6,
+     0
+    ],
+    "shape": "sphere",
+    "r": 0.35,
+    "radial": true,
+    "speed": [
+     0.1,
+     0.6
+    ],
+    "g": -0.7,
+    "drag": 1.5,
+    "curl": 0.25,
+    "life": [
+     0.7,
+     1.2
+    ],
+    "size": [
+     0.016,
+     0.01
+    ],
+    "spr": 0,
+    "col": "#9db84a"
+   }
+  },
+  {
+   "emitter": "E05_Oilsmoke",
+   "renderer": "Sprite",
+   "stage": "recovery",
+   "sim": "CPU",
+   "start_s": 1.0,
+   "duration_s": 0.95,
+   "cull_priority": "cosmetic",
+   "burst_count": 14,
+   "collision": "none",
+   "sprite_atlas_cell": 2,
+   "source_values": {
+    "count": 14,
+    "at": [
+     0.6,
+     1.2,
+     0
+    ],
+    "dir": [
+     0,
+     1,
+     0
+    ],
+    "cone": 0.15,
+    "speed": [
+     0.3,
+     0.6
+    ],
+    "curl": 0.2,
+    "life": [
+     0.6,
+     0.9
+    ],
+    "size": [
+     0.15,
+     0.45
+    ],
+    "spr": 2,
+    "flip": 4,
+    "col": "#5a5248",
+    "alpha": 0.4
+   }
+  }
+ ],
+ "status": "Specification only. Not authored or tested in Unreal."
+}

@@ -1,0 +1,1049 @@
+[
+ {
+  "id": "FF-SH-001",
+  "name": "FF_Skin",
+  "category": "Character",
+  "domain": "surface",
+  "blend": "opaque",
+  "shading": "subsurface_profile",
+  "inputs": [
+   {
+    "kind": "b",
+    "name": "UV",
+    "default": null
+   },
+   {
+    "kind": "t",
+    "name": "MicroTex",
+    "default": "T_Skin_Micro"
+   },
+   {
+    "kind": "t",
+    "name": "ThicknessTex",
+    "default": "T_Skin_Thickness"
+   },
+   {
+    "kind": "v",
+    "name": "BaseTint",
+    "default": [
+     0.62,
+     0.4,
+     0.31
+    ]
+   },
+   {
+    "kind": "v",
+    "name": "Undertone",
+    "default": [
+     0.75,
+     0.38,
+     0.34
+    ]
+   },
+   {
+    "kind": "s",
+    "name": "UndertoneAmount",
+    "default": 0.35
+   },
+   {
+    "kind": "s",
+    "name": "Melanin",
+    "default": 0.1
+   },
+   {
+    "kind": "s",
+    "name": "MicroTiling",
+    "default": 6
+   },
+   {
+    "kind": "s",
+    "name": "MicroStrength",
+    "default": 0.45
+   },
+   {
+    "kind": "s",
+    "name": "PoreDepth",
+    "default": 0.18
+   },
+   {
+    "kind": "s",
+    "name": "RoughnessBase",
+    "default": 0.48
+   },
+   {
+    "kind": "s",
+    "name": "OilAmount",
+    "default": 0.6
+   },
+   {
+    "kind": "v",
+    "name": "ScatterColor",
+    "default": [
+     0.8,
+     0.18,
+     0.1
+    ]
+   },
+   {
+    "kind": "s",
+    "name": "ScatterAmount",
+    "default": 0.7
+   },
+   {
+    "kind": "m",
+    "name": "Wetness",
+    "default": 0
+   }
+  ],
+  "outputs": [
+   {
+    "pin": "BaseColor",
+    "output": "return",
+    "type": "float3"
+   },
+   {
+    "pin": "Roughness",
+    "output": "Roughness",
+    "type": "float"
+   },
+   {
+    "pin": "Specular",
+    "output": "Specular",
+    "type": "float"
+   },
+   {
+    "pin": "Normal",
+    "output": "Normal",
+    "type": "float3"
+   },
+   {
+    "pin": "SubsurfaceColor",
+    "output": "Scatter",
+    "type": "float3"
+   },
+   {
+    "pin": "Opacity",
+    "output": "Opacity",
+    "type": "float"
+   }
+  ],
+  "notes": "Assign a Subsurface Profile asset; Opacity drives scatter thickness. Body morphs share UVs, so no per-shape material.",
+  "hlsl": "shaders/hlsl/FF_Skin.ush",
+  "custom_code": "struct FFFunctions {\nfloat Lum(float3 c){ return dot(c, float3(0.2126,0.7152,0.0722)); }\n};\nFFFunctions F;\nfloat4 pore = MicroTex.Sample(MicroTexSampler, UV * MicroTiling);\nfloat cavity = lerp(1.0, pore.b, PoreDepth);\n// race: melanin darkens with a warm bias, undertone tints the thin areas\nfloat3 base = BaseTint * lerp(float3(1,1,1), float3(0.32,0.19,0.13), saturate(Melanin));\nfloat thin = 1.0 - ThicknessTex.Sample(ThicknessTexSampler, UV).r;\nbase = lerp(base, base * Undertone * 1.6, thin * UndertoneAmount);\n// dual specular lobe: blend a tight and a broad roughness by the pore mask\nfloat rTight = saturate(RoughnessBase - 0.12);\nfloat rBroad = saturate(RoughnessBase + 0.10);\nfloat r = lerp(rBroad, rTight, pore.a * OilAmount);\nfloat wet = saturate(Wetness);\nRoughness = lerp(r, 0.14, wet * 0.85);\nSpecular = 0.35 * cavity;\nNormal = normalize(float3((pore.rg * 2.0 - 1.0) * MicroStrength, 1.0));\nScatter = ScatterColor * (0.35 + 0.65 * thin);\nOpacity = saturate(thin * ScatterAmount);\nreturn base * cavity * lerp(1.0, 0.86, wet);\n"
+ },
+ {
+  "id": "FF-SH-002",
+  "name": "FF_Eye",
+  "category": "Character",
+  "domain": "surface",
+  "blend": "opaque",
+  "shading": "default_lit",
+  "inputs": [
+   {
+    "kind": "b",
+    "name": "UV",
+    "default": null
+   },
+   {
+    "kind": "b",
+    "name": "ViewTS",
+    "default": null
+   },
+   {
+    "kind": "t",
+    "name": "IrisTex",
+    "default": "T_Eye_IrisFiber"
+   },
+   {
+    "kind": "v",
+    "name": "IrisColor",
+    "default": [
+     0.18,
+     0.3,
+     0.38
+    ]
+   },
+   {
+    "kind": "s",
+    "name": "IrisRadius",
+    "default": 0.19
+   },
+   {
+    "kind": "s",
+    "name": "IrisDepth",
+    "default": 0.06
+   },
+   {
+    "kind": "s",
+    "name": "IOR",
+    "default": 1.376
+   },
+   {
+    "kind": "s",
+    "name": "PupilSize",
+    "default": 0.32
+   },
+   {
+    "kind": "s",
+    "name": "TearAmount",
+    "default": 0.8
+   }
+  ],
+  "outputs": [
+   {
+    "pin": "BaseColor",
+    "output": "return",
+    "type": "float3"
+   },
+   {
+    "pin": "Roughness",
+    "output": "Roughness",
+    "type": "float"
+   },
+   {
+    "pin": "Specular",
+    "output": "Specular",
+    "type": "float"
+   }
+  ],
+  "notes": "Parallax cornea refraction on a sphere with planar UVs; tear line is analytic.",
+  "hlsl": "shaders/hlsl/FF_Eye.ush",
+  "custom_code": "struct FFFunctions {\nfloat2 Refract(float2 p, float3 viewTS, float depth, float ior){\n  float3 n = normalize(float3(p * 1.6, sqrt(saturate(1.0 - dot(p,p) * 2.56))));\n  float3 r = refract(-viewTS, n, 1.0 / ior);\n  return p + r.xy / max(-r.z, 0.2) * depth;\n}\n};\nFFFunctions F;\nfloat2 p = UV - 0.5;\nfloat d = length(p);\nfloat iris = 1.0 - smoothstep(IrisRadius - 0.008, IrisRadius + 0.008, d);\nfloat2 q = lerp(p, F.Refract(p, normalize(ViewTS), IrisDepth, IOR), iris);\nfloat rq = length(q) / max(IrisRadius, 0.01);\nfloat ang = atan2(q.y, q.x) / 6.2831853 + 0.5;\nfloat fib = IrisTex.Sample(IrisTexSampler, float2(ang, rq * 0.5)).r;\nfloat pupil = 1.0 - smoothstep(PupilSize - 0.04, PupilSize + 0.04, rq);\nfloat limbal = smoothstep(0.72, 1.0, rq);\nfloat3 irisCol = IrisColor * (0.35 + fib) * lerp(1.0, 0.25, limbal) * (1.0 - pupil);\nfloat3 sclera = float3(0.62,0.58,0.55) * (1.0 - 0.35 * smoothstep(0.2, 0.5, d));\nfloat tear = smoothstep(0.030, 0.0, abs(p.y + 0.27 - p.x * p.x * 0.6)) * TearAmount;\nRoughness = lerp(lerp(0.22, 0.04, iris), 0.02, tear);\nSpecular = 0.5 + 0.5 * tear;\nreturn lerp(sclera, irisCol, iris);\n"
+ },
+ {
+  "id": "FF-SH-003",
+  "name": "FF_Hair",
+  "category": "Character",
+  "domain": "surface",
+  "blend": "masked",
+  "shading": "hair",
+  "inputs": [
+   {
+    "kind": "b",
+    "name": "UV",
+    "default": null
+   },
+   {
+    "kind": "t",
+    "name": "StrandTex",
+    "default": "T_Hair_Strand"
+   },
+   {
+    "kind": "v",
+    "name": "RootColor",
+    "default": [
+     0.05,
+     0.03,
+     0.02
+    ]
+   },
+   {
+    "kind": "v",
+    "name": "TipColor",
+    "default": [
+     0.24,
+     0.15,
+     0.08
+    ]
+   },
+   {
+    "kind": "s",
+    "name": "StrandTiling",
+    "default": 3
+   },
+   {
+    "kind": "s",
+    "name": "TangentJitter",
+    "default": 0.35
+   },
+   {
+    "kind": "s",
+    "name": "RoughnessBase",
+    "default": 0.38
+   },
+   {
+    "kind": "s",
+    "name": "Transmission",
+    "default": 0.6
+   },
+   {
+    "kind": "m",
+    "name": "Wetness",
+    "default": 0
+   }
+  ],
+  "outputs": [
+   {
+    "pin": "BaseColor",
+    "output": "return",
+    "type": "float3"
+   },
+   {
+    "pin": "Normal",
+    "output": "Tangent",
+    "type": "float3"
+   },
+   {
+    "pin": "Roughness",
+    "output": "Roughness",
+    "type": "float"
+   },
+   {
+    "pin": "Specular",
+    "output": "Specular",
+    "type": "float"
+   },
+   {
+    "pin": "Backlit",
+    "output": "Backlit",
+    "type": "float"
+   },
+   {
+    "pin": "OpacityMask",
+    "output": "OpacityMask",
+    "type": "float"
+   }
+  ],
+  "notes": "Card hair. Needs r.HairStrands off for cards; use dithered AA.",
+  "hlsl": "shaders/hlsl/FF_Hair.ush",
+  "custom_code": "struct FFFunctions {\nfloat Hash(float n){ return frac(sin(n * 91.3458) * 47453.5453); }\n};\nFFFunctions F;\nfloat4 h = StrandTex.Sample(StrandTexSampler, UV * float2(StrandTiling, 1.0));\nfloat id = h.g;\nfloat3 col = lerp(RootColor, TipColor, smoothstep(0.1, 0.95, UV.y));\ncol *= 0.75 + 0.5 * id;\n// strand-to-strand tangent jitter breaks the band highlight (anisotropy)\nTangent = normalize(float3((h.b - 0.5) * TangentJitter, 1.0, (id - 0.5) * TangentJitter));\nRoughness = saturate(RoughnessBase + (F.Hash(id) - 0.5) * 0.15 - Wetness * 0.18);\nSpecular = 0.45;\nBacklit = Transmission * (1.0 - h.r * 0.5);\nOpacityMask = h.a;\nreturn col * lerp(1.0, 0.62, saturate(Wetness));\n"
+ },
+ {
+  "id": "FF-SH-004",
+  "name": "FF_Fabric",
+  "category": "Character",
+  "domain": "surface",
+  "blend": "opaque",
+  "shading": "cloth",
+  "inputs": [
+   {
+    "kind": "b",
+    "name": "UV",
+    "default": null
+   },
+   {
+    "kind": "b",
+    "name": "NormalWS",
+    "default": null
+   },
+   {
+    "kind": "b",
+    "name": "CameraVector",
+    "default": null
+   },
+   {
+    "kind": "t",
+    "name": "WeaveTex",
+    "default": "T_Fabric_Weave"
+   },
+   {
+    "kind": "v",
+    "name": "BaseTint",
+    "default": [
+     0.1,
+     0.13,
+     0.2
+    ]
+   },
+   {
+    "kind": "v",
+    "name": "SheenColor",
+    "default": [
+     0.35,
+     0.38,
+     0.5
+    ]
+   },
+   {
+    "kind": "s",
+    "name": "SheenPower",
+    "default": 3
+   },
+   {
+    "kind": "s",
+    "name": "FuzzAmount",
+    "default": 1
+   },
+   {
+    "kind": "s",
+    "name": "WeaveTiling",
+    "default": 10
+   },
+   {
+    "kind": "s",
+    "name": "WeaveStrength",
+    "default": 0.6
+   },
+   {
+    "kind": "m",
+    "name": "Wetness",
+    "default": 0
+   },
+   {
+    "kind": "m",
+    "name": "Snow",
+    "default": 0
+   }
+  ],
+  "outputs": [
+   {
+    "pin": "BaseColor",
+    "output": "return",
+    "type": "float3"
+   },
+   {
+    "pin": "SubsurfaceColor",
+    "output": "FuzzColor",
+    "type": "float3"
+   },
+   {
+    "pin": "CustomData0",
+    "output": "Cloth",
+    "type": "float"
+   },
+   {
+    "pin": "Roughness",
+    "output": "Roughness",
+    "type": "float"
+   },
+   {
+    "pin": "Normal",
+    "output": "Normal",
+    "type": "float3"
+   }
+  ],
+  "notes": "Cloth shading model: FuzzColor=SubsurfaceColor pin, Cloth=CustomData0.",
+  "hlsl": "shaders/hlsl/FF_Fabric.ush",
+  "custom_code": "struct FFFunctions {\nfloat Luma(float3 c){ return dot(c, float3(0.2126,0.7152,0.0722)); }\n};\nFFFunctions F;\nfloat4 w = WeaveTex.Sample(WeaveTexSampler, UV * WeaveTiling);\nfloat3 base = BaseTint * (0.7 + 0.3 * w.b);\nfloat ndv = saturate(dot(normalize(NormalWS), normalize(CameraVector)));\nfloat fuzz = pow(1.0 - ndv, SheenPower) * FuzzAmount;\n// water soaks low threads first, snow settles on upward faces\nfloat wet = saturate(Wetness * 1.6 - w.b * 0.6);\nfloat snow = smoothstep(1.0 - Snow, 1.05 - Snow * 0.6, NormalWS.z * 0.8 + w.b * 0.2) * step(0.01, Snow);\nbase = lerp(base, base * base * 0.9 + base * 0.1, wet);\nFuzzColor = lerp(SheenColor, float3(0.8,0.84,0.9), snow);\nCloth = saturate(fuzz * (1.0 - wet * 0.8));\nRoughness = lerp(lerp(0.86, 0.38, wet), 0.6, snow);\nNormal = normalize(float3((w.rg * 2.0 - 1.0) * WeaveStrength * (1.0 - snow), 1.0));\nreturn lerp(base, float3(0.78,0.81,0.86), snow);\n"
+ },
+ {
+  "id": "FF-SH-005",
+  "name": "FF_ForgedMetal",
+  "category": "Armor & Weapon",
+  "domain": "surface",
+  "blend": "opaque",
+  "shading": "default_lit",
+  "inputs": [
+   {
+    "kind": "b",
+    "name": "UV",
+    "default": null
+   },
+   {
+    "kind": "t",
+    "name": "MetalTex",
+    "default": "T_Metal_Forged"
+   },
+   {
+    "kind": "t",
+    "name": "CurvatureTex",
+    "default": "T_Curvature_Default"
+   },
+   {
+    "kind": "v",
+    "name": "MetalColor",
+    "default": [
+     0.52,
+     0.5,
+     0.47
+    ]
+   },
+   {
+    "kind": "v",
+    "name": "GrimeColor",
+    "default": [
+     0.055,
+     0.04,
+     0.028
+    ]
+   },
+   {
+    "kind": "s",
+    "name": "Tiling",
+    "default": 2
+   },
+   {
+    "kind": "s",
+    "name": "EdgeWear",
+    "default": 0.15
+   },
+   {
+    "kind": "s",
+    "name": "GrimeAmount",
+    "default": 0.8
+   },
+   {
+    "kind": "s",
+    "name": "RoughnessBase",
+    "default": 0.45
+   },
+   {
+    "kind": "s",
+    "name": "HammerStrength",
+    "default": 0.5
+   },
+   {
+    "kind": "m",
+    "name": "Wetness",
+    "default": 0
+   }
+  ],
+  "outputs": [
+   {
+    "pin": "BaseColor",
+    "output": "return",
+    "type": "float3"
+   },
+   {
+    "pin": "Metallic",
+    "output": "Metallic",
+    "type": "float"
+   },
+   {
+    "pin": "Roughness",
+    "output": "Roughness",
+    "type": "float"
+   },
+   {
+    "pin": "Normal",
+    "output": "Normal",
+    "type": "float3"
+   }
+  ],
+  "notes": "CurvatureTex is baked per mesh; the default is flat grey.",
+  "hlsl": "shaders/hlsl/FF_ForgedMetal.ush",
+  "custom_code": "struct FFFunctions {\nfloat Edge(float c, float n, float amt){ return saturate((c * 2.0 - 1.0 + amt) * 3.0 + (n - 0.5) * 2.0); }\n};\nFFFunctions F;\nfloat4 m = MetalTex.Sample(MetalTexSampler, UV * Tiling);      // rg=hammer normal b=grime a=scratch\nfloat curv = CurvatureTex.Sample(CurvatureTexSampler, UV).r;    // bake per mesh; 0.5 = flat\nfloat worn = F.Edge(curv, m.a, EdgeWear);\nfloat grime = saturate((m.b - 0.45) * 3.0 * GrimeAmount) * (1.0 - worn);\nfloat3 base = lerp(MetalColor * 0.55, MetalColor, saturate(worn + 0.35));\nbase = lerp(base, GrimeColor, grime);\nMetallic = 1.0 - grime * 0.85;\nfloat r = lerp(RoughnessBase + m.a * 0.18, 0.24, worn);\nr = lerp(r, 0.82, grime);\n// rain beads stay on grime, sheet off polished edges\nfloat bead = smoothstep(0.62, 0.7, m.b) * saturate(Wetness);\nRoughness = lerp(r, 0.07, max(bead, Wetness * 0.45));\nNormal = normalize(float3((m.rg * 2.0 - 1.0) * HammerStrength, 1.0));\nreturn base;\n"
+ },
+ {
+  "id": "FF-SH-006",
+  "name": "FF_RunicBlade",
+  "category": "Armor & Weapon",
+  "domain": "surface",
+  "blend": "opaque",
+  "shading": "default_lit",
+  "inputs": [
+   {
+    "kind": "b",
+    "name": "UV",
+    "default": null
+   },
+   {
+    "kind": "b",
+    "name": "Time",
+    "default": null
+   },
+   {
+    "kind": "t",
+    "name": "RuneTex",
+    "default": "T_Rune_Channel"
+   },
+   {
+    "kind": "v",
+    "name": "SteelColor",
+    "default": [
+     0.42,
+     0.44,
+     0.47
+    ]
+   },
+   {
+    "kind": "v",
+    "name": "EnergyColor",
+    "default": [
+     0.25,
+     0.55,
+     0.9
+    ]
+   },
+   {
+    "kind": "s",
+    "name": "FlowSpeed",
+    "default": 0.45
+   },
+   {
+    "kind": "s",
+    "name": "ChargeLevel",
+    "default": 0.6
+   },
+   {
+    "kind": "s",
+    "name": "EmissiveIntensity",
+    "default": 4
+   }
+  ],
+  "outputs": [
+   {
+    "pin": "BaseColor",
+    "output": "return",
+    "type": "float3"
+   },
+   {
+    "pin": "EmissiveColor",
+    "output": "Emissive",
+    "type": "float3"
+   },
+   {
+    "pin": "Metallic",
+    "output": "Metallic",
+    "type": "float"
+   },
+   {
+    "pin": "Roughness",
+    "output": "Roughness",
+    "type": "float"
+   }
+  ],
+  "notes": "Drive ChargeLevel from the attack (dynamic material instance).",
+  "hlsl": "shaders/hlsl/FF_RunicBlade.ush",
+  "custom_code": "struct FFFunctions {\nfloat Pulse(float x, float w){ return saturate(1.0 - abs(frac(x) - 0.5) / w); }\n};\nFFFunctions F;\nfloat4 rn = RuneTex.Sample(RuneTexSampler, UV);                 // r=groove g=glyph b=order\nfloat front = F.Pulse(rn.b - Time * FlowSpeed, 0.18);\nfloat hit = saturate(ChargeLevel);\nfloat lit = rn.g * (0.12 + front * 0.88) * hit + rn.r * front * hit * 0.35;\nEmissive = EnergyColor * lit * EmissiveIntensity;\nMetallic = 1.0 - rn.g * 0.6;\nRoughness = lerp(0.32, 0.7, rn.r);\nreturn SteelColor * (1.0 - rn.r * 0.55);\n"
+ },
+ {
+  "id": "FF-SH-007",
+  "name": "FF_TerrainSnow",
+  "category": "Environment",
+  "domain": "surface",
+  "blend": "opaque",
+  "shading": "default_lit",
+  "inputs": [
+   {
+    "kind": "b",
+    "name": "WorldPos",
+    "default": null
+   },
+   {
+    "kind": "b",
+    "name": "NormalWS",
+    "default": null
+   },
+   {
+    "kind": "t",
+    "name": "SoilTex",
+    "default": "T_Terrain_Soil"
+   },
+   {
+    "kind": "t",
+    "name": "RockTex",
+    "default": "T_Terrain_Rock"
+   },
+   {
+    "kind": "s",
+    "name": "TileSizeCm",
+    "default": 256
+   },
+   {
+    "kind": "s",
+    "name": "Footprint",
+    "default": 0
+   },
+   {
+    "kind": "m",
+    "name": "Snow",
+    "default": 0
+   }
+  ],
+  "outputs": [
+   {
+    "pin": "BaseColor",
+    "output": "return",
+    "type": "float3"
+   },
+   {
+    "pin": "Roughness",
+    "output": "Roughness",
+    "type": "float"
+   },
+   {
+    "pin": "(unconnected)",
+    "output": "Height",
+    "type": "float"
+   }
+  ],
+  "notes": "Height-blended soil/rock/snow. Footprint comes from a render target. Height pin is raw 0..1: scale before using as depth offset.",
+  "hlsl": "shaders/hlsl/FF_TerrainSnow.ush",
+  "custom_code": "struct FFFunctions {\nfloat HeightBlend(float hA, float hB, float t, float k){\n  float a = hA + (1.0 - t), b = hB + t;\n  float m = max(a, b) - k;\n  float wa = max(a - m, 0.0), wb = max(b - m, 0.0);\n  return wb / max(wa + wb, 1e-4);\n}\n};\nFFFunctions F;\nfloat2 uv = WorldPos.xy / TileSizeCm;\nfloat4 soil = SoilTex.Sample(SoilTexSampler, uv);               // rgb=albedo a=height\nfloat4 rock = RockTex.Sample(RockTexSampler, uv * 0.47);\nfloat slope = 1.0 - saturate(NormalWS.z);\nfloat wr = F.HeightBlend(soil.a, rock.a, saturate(slope * 2.2), 0.12);\nfloat3 col = lerp(soil.rgb, rock.rgb, wr);\nfloat h = lerp(soil.a, rock.a, wr);\n// snow fills cavities first, footprints (RT mask) compress it\nfloat snowT = saturate(Snow * 1.4 - slope * 1.2) * (1.0 - Footprint * 0.85);\nfloat ws = F.HeightBlend(h, 0.55, snowT, 0.08) * step(0.001, snowT);\nfloat glint = step(0.985, frac(sin(dot(floor(uv * 512.0), float2(12.9898,78.233))) * 43758.5453));\ncol = lerp(col, float3(0.62,0.67,0.76) * (0.8 + 0.4 * h) - Footprint * 0.12, ws);\nRoughness = lerp(lerp(0.88, 0.74, wr), 0.55 - glint * 0.4, ws);\nHeight = lerp(h, 0.55, ws);\nreturn col;\n"
+ },
+ {
+  "id": "FF-SH-008",
+  "name": "FF_WetPuddle",
+  "category": "Weather & Surface",
+  "domain": "surface",
+  "blend": "opaque",
+  "shading": "default_lit",
+  "inputs": [
+   {
+    "kind": "b",
+    "name": "WorldPos",
+    "default": null
+   },
+   {
+    "kind": "b",
+    "name": "NormalWS",
+    "default": null
+   },
+   {
+    "kind": "b",
+    "name": "Time",
+    "default": null
+   },
+   {
+    "kind": "t",
+    "name": "GroundTex",
+    "default": "T_Terrain_Soil"
+   },
+   {
+    "kind": "s",
+    "name": "TileSizeCm",
+    "default": 256
+   },
+   {
+    "kind": "s",
+    "name": "Porosity",
+    "default": 0.8
+   },
+   {
+    "kind": "m",
+    "name": "Wetness",
+    "default": 0
+   },
+   {
+    "kind": "m",
+    "name": "PuddleLevel",
+    "default": 0
+   },
+   {
+    "kind": "m",
+    "name": "RainIntensity",
+    "default": 0
+   }
+  ],
+  "outputs": [
+   {
+    "pin": "BaseColor",
+    "output": "return",
+    "type": "float3"
+   },
+   {
+    "pin": "Roughness",
+    "output": "Roughness",
+    "type": "float"
+   },
+   {
+    "pin": "Normal",
+    "output": "Normal",
+    "type": "float3"
+   },
+   {
+    "pin": "Specular",
+    "output": "Specular",
+    "type": "float"
+   }
+  ],
+  "notes": "Drying is handled by the weather controller ramping Wetness/PuddleLevel down at different rates.",
+  "hlsl": "shaders/hlsl/FF_WetPuddle.ush",
+  "custom_code": "struct FFFunctions {\nfloat2 Ripple(float2 p, float t){\n  float2 cell = floor(p), f = frac(p) - 0.5, sum = float2(0,0);\n  float s = frac(sin(dot(cell, float2(127.1,311.7))) * 43758.5453);\n  float life = frac(t * 0.9 + s);\n  float d = length(f);\n  float ring = sin((d - life * 0.5) * 42.0) * smoothstep(0.08, 0.0, abs(d - life * 0.5));\n  sum += normalize(f + 1e-4) * ring * (1.0 - life);\n  return sum;\n}\n};\nFFFunctions F;\nfloat4 g = GroundTex.Sample(GroundTexSampler, WorldPos.xy / TileSizeCm);   // rgb albedo, a height\nfloat flat01 = smoothstep(0.92, 0.99, NormalWS.z);\nfloat puddle = smoothstep(0.02, 0.12, PuddleLevel * 0.8 - g.a) * flat01;\nfloat wet = saturate(Wetness * 1.5 - g.a * 0.5);\nfloat porous = Porosity * wet;\nfloat3 col = g.rgb * lerp(1.0, 0.45, porous);\nRoughness = lerp(lerp(0.82, 0.32, wet), 0.03, puddle);\nfloat2 rip = F.Ripple(WorldPos.xy / 28.0, Time) * RainIntensity * puddle;\nNormal = normalize(float3(rip * 0.6, 1.0));\nSpecular = lerp(0.5, 0.25, puddle);\nreturn lerp(col, col * 0.7, puddle);\n"
+ },
+ {
+  "id": "FF-SH-009",
+  "name": "FF_Water",
+  "category": "Environment",
+  "domain": "surface",
+  "blend": "opaque",
+  "shading": "single_layer_water",
+  "inputs": [
+   {
+    "kind": "b",
+    "name": "WorldPos",
+    "default": null
+   },
+   {
+    "kind": "b",
+    "name": "Time",
+    "default": null
+   },
+   {
+    "kind": "b",
+    "name": "DepthDiff",
+    "default": null
+   },
+   {
+    "kind": "t",
+    "name": "DetailTex",
+    "default": "T_Water_Detail"
+   },
+   {
+    "kind": "v",
+    "name": "ScatterColor",
+    "default": [
+     0.05,
+     0.35,
+     0.38
+    ]
+   },
+   {
+    "kind": "v",
+    "name": "AbsorbColor",
+    "default": [
+     0.45,
+     0.09,
+     0.05
+    ]
+   },
+   {
+    "kind": "s",
+    "name": "WaveStrength",
+    "default": 1
+   },
+   {
+    "kind": "s",
+    "name": "FoamWidthCm",
+    "default": 60
+   },
+   {
+    "kind": "m",
+    "name": "WindDir",
+    "default": [
+     1,
+     0.3,
+     0
+    ]
+   }
+  ],
+  "outputs": [
+   {
+    "pin": "BaseColor",
+    "output": "return",
+    "type": "float3"
+   },
+   {
+    "pin": "Normal",
+    "output": "Normal",
+    "type": "float3"
+   },
+   {
+    "pin": "Opacity",
+    "output": "Opacity",
+    "type": "float"
+   },
+   {
+    "pin": "Roughness",
+    "output": "Roughness",
+    "type": "float"
+   },
+   {
+    "pin": "WaterScattering",
+    "output": "Scattering",
+    "type": "float3"
+   },
+   {
+    "pin": "WaterAbsorption",
+    "output": "Absorption",
+    "type": "float3"
+   }
+  ],
+  "notes": "Single Layer Water: add a SingleLayerWaterMaterial output node and wire Scattering/Absorption to it (manual step).",
+  "hlsl": "shaders/hlsl/FF_Water.ush",
+  "custom_code": "struct FFFunctions {\nfloat2 Wave(float2 p, float2 dir, float len, float amp, float t){\n  float k = 6.2831853 / len;\n  return dir * cos(dot(dir, p) * k - sqrt(981.0 * k) * t) * amp * k;\n}\n};\nFFFunctions F;\nfloat2 p = WorldPos.xy;\nfloat2 w = normalize(WindDir.xy + float2(1e-3, 0));\nfloat2 slope = F.Wave(p, w, 420.0, 6.0, Time) + F.Wave(p, normalize(w + float2(0.6,-0.4)), 190.0, 2.4, Time)\n             + F.Wave(p, normalize(w + float2(-0.3,0.8)), 85.0, 0.9, Time);\nfloat4 det = DetailTex.Sample(DetailTexSampler, p / 240.0 + w * Time * 0.03);\nNormal = normalize(float3(-slope * WaveStrength + (det.rg * 2.0 - 1.0) * 0.25, 1.0));\n// DepthDiff = SceneDepth - PixelDepth, gives absorption and shoreline\nfloat depth = max(DepthDiff, 0.0);\nfloat shore = 1.0 - saturate(depth / FoamWidthCm);\nfloat foam = saturate((shore * 1.6 + det.b * 0.7 - 1.0) * 3.0);\nOpacity = saturate(depth / 18.0);\nRoughness = lerp(0.04, 0.7, foam);\nScattering = ScatterColor * 0.0025;\nAbsorption = AbsorbColor * 0.012;\nreturn lerp(float3(0.01,0.02,0.025), float3(0.75,0.78,0.8), foam);\n"
+ },
+ {
+  "id": "FF-SH-010",
+  "name": "FF_Flame",
+  "category": "Magic & Energy",
+  "domain": "surface",
+  "blend": "translucent",
+  "shading": "unlit",
+  "inputs": [
+   {
+    "kind": "b",
+    "name": "UV",
+    "default": null
+   },
+   {
+    "kind": "b",
+    "name": "Time",
+    "default": null
+   },
+   {
+    "kind": "t",
+    "name": "FlowTex",
+    "default": "T_Flame_Flow"
+   },
+   {
+    "kind": "s",
+    "name": "RiseSpeed",
+    "default": 0.9
+   },
+   {
+    "kind": "s",
+    "name": "Turbulence",
+    "default": 0.35
+   },
+   {
+    "kind": "s",
+    "name": "LifeAlpha",
+    "default": 1
+   },
+   {
+    "kind": "s",
+    "name": "EmissiveIntensity",
+    "default": 1.8
+   }
+  ],
+  "outputs": [
+   {
+    "pin": "EmissiveColor",
+    "output": "return",
+    "type": "float3"
+   },
+   {
+    "pin": "Opacity",
+    "output": "Opacity",
+    "type": "float"
+   }
+  ],
+  "notes": "Sprite/mesh flame for Niagara. Keep screen coverage small: translucent overdraw.",
+  "hlsl": "shaders/hlsl/FF_Flame.ush",
+  "custom_code": "struct FFFunctions {\nfloat3 Ramp(float t){\n  float3 c = lerp(float3(0.0,0.0,0.0), float3(0.45,0.03,0.0), saturate(t * 3.0));\n  c = lerp(c, float3(1.0,0.34,0.02), saturate((t - 0.33) * 3.0));\n  return lerp(c, float3(1.0,0.84,0.5), saturate((t - 0.72) * 3.6));\n}\n};\nFFFunctions F;\nfloat4 a = FlowTex.Sample(FlowTexSampler, UV * float2(1.0, 0.8) - float2(0.0, Time * RiseSpeed));\nfloat2 warp = (a.rg - 0.5) * Turbulence * UV.y;\nfloat4 b = FlowTex.Sample(FlowTexSampler, (UV + warp) * 1.7 - float2(Time * 0.11, Time * RiseSpeed * 1.9));\nfloat shape = saturate(1.0 - length((UV + warp - float2(0.5,0.38)) * float2(2.4, 1.45)));\nfloat heat = saturate(shape * (0.45 + b.b * 1.5) - UV.y * 0.18 - (1.0 - LifeAlpha) * 0.4);\nOpacity = smoothstep(0.03, 0.22, heat);\nreturn F.Ramp(heat) * EmissiveIntensity;\n"
+ },
+ {
+  "id": "FF-SH-011",
+  "name": "FF_VoidDistort",
+  "category": "Magic & Energy",
+  "domain": "surface",
+  "blend": "translucent",
+  "shading": "unlit",
+  "inputs": [
+   {
+    "kind": "b",
+    "name": "UV",
+    "default": null
+   },
+   {
+    "kind": "b",
+    "name": "Time",
+    "default": null
+   },
+   {
+    "kind": "t",
+    "name": "VeinTex",
+    "default": "T_Void_Vein"
+   },
+   {
+    "kind": "v",
+    "name": "RimColor",
+    "default": [
+     0.2,
+     0.09,
+     0.28
+    ]
+   },
+   {
+    "kind": "s",
+    "name": "SwirlSpeed",
+    "default": 0.5
+   },
+   {
+    "kind": "s",
+    "name": "CoreRadius",
+    "default": 0.42
+   },
+   {
+    "kind": "s",
+    "name": "DistortStrength",
+    "default": 0.35
+   }
+  ],
+  "outputs": [
+   {
+    "pin": "EmissiveColor",
+    "output": "return",
+    "type": "float3"
+   },
+   {
+    "pin": "Opacity",
+    "output": "Opacity",
+    "type": "float"
+   },
+   {
+    "pin": "Refraction",
+    "output": "Refraction",
+    "type": "float2"
+   }
+  ],
+  "notes": "Darkness reads by occlusion and lens bend. Refraction pin expects an IOR-style value; tune in engine.",
+  "hlsl": "shaders/hlsl/FF_VoidDistort.ush",
+  "custom_code": "struct FFFunctions {\nfloat2 Swirl(float2 p, float k){\n  float r = length(p), a = atan2(p.y, p.x) + k / (r * 6.0 + 0.35);\n  return float2(cos(a), sin(a)) * r;\n}\n};\nFFFunctions F;\nfloat2 p = UV - 0.5;\nfloat r = length(p) * 2.0;\nfloat2 s = F.Swirl(p, Time * SwirlSpeed);\nfloat4 t = VeinTex.Sample(VeinTexSampler, s + 0.5);\nfloat core = smoothstep(CoreRadius + 0.06, CoreRadius, r + (t.r - 0.5) * 0.18);\nfloat halo = smoothstep(1.0, CoreRadius, r);\nRefraction = 1.0 + (s - p) * halo * (1.0 - core) * DistortStrength;\nOpacity = saturate(core + halo * t.g * 0.8);\nfloat rim = smoothstep(0.08, 0.0, abs(r - CoreRadius - 0.05 - t.g * 0.12));\nreturn RimColor * rim * 0.6;       // body stays black: absorbs light instead of glowing\n"
+ },
+ {
+  "id": "FF-SH-012",
+  "name": "FF_FilmicPost",
+  "category": "Post-processing",
+  "domain": "post_process",
+  "blend": "opaque",
+  "shading": "unlit",
+  "inputs": [
+   {
+    "kind": "b",
+    "name": "UV",
+    "default": null
+   },
+   {
+    "kind": "b",
+    "name": "SceneColor",
+    "default": null
+   },
+   {
+    "kind": "v",
+    "name": "ShadowTint",
+    "default": [
+     0.86,
+     0.95,
+     1.12
+    ]
+   },
+   {
+    "kind": "v",
+    "name": "HighlightTint",
+    "default": [
+     1.08,
+     1.0,
+     0.9
+    ]
+   },
+   {
+    "kind": "s",
+    "name": "Saturation",
+    "default": 0.92
+   },
+   {
+    "kind": "s",
+    "name": "Vignette",
+    "default": 0.22
+   },
+   {
+    "kind": "s",
+    "name": "DamageAmount",
+    "default": 0
+   },
+   {
+    "kind": "s",
+    "name": "ImpactFrame",
+    "default": 0
+   },
+   {
+    "kind": "s",
+    "name": "FlashIntensity",
+    "default": 1
+   }
+  ],
+  "outputs": [
+   {
+    "pin": "EmissiveColor",
+    "output": "return",
+    "type": "float3"
+   }
+  ],
+  "notes": "Blendable location: before tonemapping. ImpactFrame is pulsed for 1-2 frames by gameplay cue.",
+  "hlsl": "shaders/hlsl/FF_FilmicPost.ush",
+  "custom_code": "struct FFFunctions {\nfloat Luma(float3 c){ return dot(c, float3(0.2126,0.7152,0.0722)); }\n};\nFFFunctions F;\n// runs before the engine tonemapper (HDR input)\nfloat3 c = SceneColor.rgb;\nfloat l = F.Luma(c);\nfloat3 cool = lerp(float3(1,1,1), ShadowTint, 1.0 - smoothstep(0.02, 0.35, l));\nfloat3 warm = lerp(float3(1,1,1), HighlightTint, smoothstep(0.35, 1.2, l));\nc *= cool * warm;\nc = lerp(F.Luma(c).xxx, c, Saturation);\nfloat2 p = UV - 0.5;\nfloat v = smoothstep(0.25, 0.75, length(p));\nc = lerp(c, c * float3(0.55,0.06,0.04), saturate(DamageAmount * v));\n// impact frame: brief high-contrast monochrome, scaled by the player's flash setting\nfloat mono = smoothstep(0.12, 0.22, F.Luma(c));\nc = lerp(c, mono.xxx * 0.9, saturate(ImpactFrame * FlashIntensity));\nreturn c * (1.0 - v * Vignette);\n"
+ }
+]

@@ -1,0 +1,22 @@
+//--FUNCS--
+float2 Ripple(float2 p, float t){
+  float2 cell = floor(p), f = frac(p) - 0.5, sum = float2(0,0);
+  float s = frac(sin(dot(cell, float2(127.1,311.7))) * 43758.5453);
+  float life = frac(t * 0.9 + s);
+  float d = length(f);
+  float ring = sin((d - life * 0.5) * 42.0) * smoothstep(0.08, 0.0, abs(d - life * 0.5));
+  sum += normalize(f + 1e-4) * ring * (1.0 - life);
+  return sum;
+}
+//--BODY--
+float4 g = GroundTex.Sample(GroundTexSampler, WorldPos.xy / TileSizeCm);   // rgb albedo, a height
+float flat01 = smoothstep(0.92, 0.99, NormalWS.z);
+float puddle = smoothstep(0.02, 0.12, PuddleLevel * 0.8 - g.a) * flat01;
+float wet = saturate(Wetness * 1.5 - g.a * 0.5);
+float porous = Porosity * wet;
+float3 col = g.rgb * lerp(1.0, 0.45, porous);
+Roughness = lerp(lerp(0.82, 0.32, wet), 0.03, puddle);
+float2 rip = Ripple(WorldPos.xy / 28.0, Time) * RainIntensity * puddle;
+Normal = normalize(float3(rip * 0.6, 1.0));
+Specular = lerp(0.5, 0.25, puddle);
+return lerp(col, col * 0.7, puddle);

@@ -1,0 +1,204 @@
+{
+ "asset_id": "FF-VFX-019",
+ "system": "NS_FF_GaleShot",
+ "thai_name": "ศรพายุ",
+ "class_": "Archer",
+ "element": "Wind",
+ "gameplay_cue": "GameplayCue.FF.Archer.GaleShot",
+ "units": "preview metres, Y up, +X forward. Unreal = (x, z, y) * 100 cm",
+ "anim": {
+  "type": "bow",
+  "notify_windup_s": 0.0,
+  "notify_active_s": 0.6,
+  "notify_contact_s": 0.7,
+  "end_s": 1.7
+ },
+ "sync": "arrow time of flight from projectile actor, VFX attaches to it",
+ "user_params": {
+  "User.Direction": "Vector",
+  "User.Severity": "Float 0..1",
+  "User.WeaponWeight": "Float 0..1",
+  "User.AttackSpeed": "Float (time scale)",
+  "User.SurfaceType": "Int",
+  "User.DensityScale": "Float"
+ },
+ "response_rules": {
+  "spawn_count": "base * DensityScale * lerp(0.7,1.3,Severity)",
+  "shake_and_debris": "* lerp(0.6,1.4,WeaponWeight)",
+  "playback": "AttackSpeed scales anticipation and trail only"
+ },
+ "effect_type": "EFT_FF_Combat",
+ "pooling": "AutoRelease",
+ "fixed_bounds_cm": [
+  -400,
+  -400,
+  -50,
+  500,
+  400,
+  400
+ ],
+ "significance": "distance to local view; own player first",
+ "cull_distance_cm": 6000,
+ "emitters": [
+  {
+   "emitter": "E00_Windwrapsarrow",
+   "renderer": "Sprite",
+   "stage": "anticipation",
+   "sim": "CPU",
+   "start_s": 0.1,
+   "duration_s": 0.6,
+   "cull_priority": "standard",
+   "burst_count": 60,
+   "collision": "none",
+   "sprite_atlas_cell": 1,
+   "source_values": {
+    "count": 60,
+    "at": [
+     0.55,
+     1.4,
+     0
+    ],
+    "shape": "ring",
+    "r": 0.45,
+    "face": "x",
+    "swirl": 9,
+    "implode": true,
+    "life": [
+     0.2,
+     0.35
+    ],
+    "size": [
+     0.025,
+     0.006
+    ],
+    "spr": 1,
+    "stretch": 0.09,
+    "col": "#d3e4dc",
+    "add": true
+   }
+  },
+  {
+   "emitter": "E01_Arrow",
+   "renderer": "Mesh (SM_FF_ArrowShaft)",
+   "stage": "trail",
+   "sim": "CPU",
+   "start_s": 0.7,
+   "duration_s": 0.14,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "a": [
+     0.55,
+     1.4,
+     0
+    ],
+    "b": [
+     2.6,
+     1.2,
+     0
+    ]
+   }
+  },
+  {
+   "emitter": "E02_Spiralwake",
+   "renderer": "Ribbon",
+   "stage": "trail",
+   "sim": "CPU",
+   "start_s": 0.7,
+   "duration_s": 0.55,
+   "cull_priority": "standard",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "a": [
+     0.55,
+     1.4,
+     0
+    ],
+    "b": [
+     2.6,
+     1.2,
+     0
+    ],
+    "turns": 4,
+    "r": 0.22,
+    "w": 0.03,
+    "col": "#b9d6c8",
+    "strands": 2
+   }
+  },
+  {
+   "emitter": "E03_Burstrings",
+   "renderer": "Mesh (SM_FF_ShockRing)",
+   "stage": "impact",
+   "sim": "CPU",
+   "start_s": 0.82,
+   "duration_s": 0.3,
+   "cull_priority": "standard",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "at": [
+     1.7,
+     1.15,
+     0
+    ],
+    "r0": 0.05,
+    "r1": 0.7,
+    "w": 0.03,
+    "face": "x",
+    "col": "#d9ece2"
+   }
+  },
+  {
+   "emitter": "E04_Sweptleaves",
+   "renderer": "Sprite",
+   "stage": "residual",
+   "sim": "CPU",
+   "start_s": 0.75,
+   "duration_s": 0.9,
+   "cull_priority": "cosmetic",
+   "burst_count": 30,
+   "collision": "none",
+   "sprite_atlas_cell": 8,
+   "source_values": {
+    "count": 30,
+    "at": [
+     1.4,
+     0.1,
+     0
+    ],
+    "shape": "disc",
+    "r": 0.8,
+    "dir": [
+     1,
+     0.5,
+     0
+    ],
+    "cone": 0.3,
+    "speed": [
+     1,
+     3
+    ],
+    "g": -2,
+    "curl": 0.35,
+    "life": [
+     0.5,
+     0.9
+    ],
+    "size": [
+     0.07,
+     0.06
+    ],
+    "spr": 8,
+    "col": "#7a6b3c",
+    "spin": 10
+   }
+  }
+ ],
+ "status": "Specification only. Not authored or tested in Unreal."
+}

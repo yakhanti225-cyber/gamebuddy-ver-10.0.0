@@ -1,0 +1,301 @@
+﻿asset_id,name,category,behaviour,batch,dependencies,source,license,parameters,quality_tier,preview_status,unreal_import_status,performance_test_status,animation_ref,material_library_ref
+FF-VFX-001,PressureFist,Combat,air cone and back dust,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_PressureFist (not matched to 420-animation list),UNMAPPED
+FF-VFX-002,QuakePalm,Combat,ground waves and heaved stones,01,T_VFX_Atlas_4x4; SM_FF_RockShard,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_QuakePalm (not matched to 420-animation list),UNMAPPED
+FF-VFX-025,HundredJabs,Combat,Monk: staggered pressure dimples on target,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-026,RisingKnee,Combat,Monk: vertical air column that lifts grit,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-027,SweepKick,Combat,Monk: low crescent dust skirt,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-028,IronGuard,Combat,Monk: compressed air shell that buckles on hit,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-029,FallingHeel,Combat,Monk: downward cone then radial slap,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-030,BreathFocus,Combat,Monk: rhythmic inward rings synced to breathing,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-031,GrappleThrow,Combat,Monk: looping dust arc following the thrown body,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-032,OnePoint,Combat,Monk: delayed burst exiting the target's back,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-003,KeenSlash,Combat,single tapered arc with directional sparks,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_KeenSlash (not matched to 420-animation list),UNMAPPED
+FF-VFX-004,ParryClash,Combat,fan sparks from blade contact,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_ParryClash (not matched to 420-animation list),UNMAPPED
+FF-VFX-033,CrossCut,Combat,Swordsman: two arcs that leave an X of hot edges,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-034,LungeThrust,Combat,Swordsman: narrowing speed cone,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-035,SpinGuard,Combat,Swordsman: closed ring of blade glints,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-036,DisarmHook,Combat,Swordsman: spark corkscrew around the weapon,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-037,ShieldBash,Combat,Swordsman: flat plate pulse and splinters,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-038,Riposte,Combat,Swordsman: mirrored arc replaying the attack path,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-039,ExecutionLine,Combat,Swordsman: vertical cut that opens late,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-040,BladeBind,Combat,Swordsman: grinding sparks held at one point,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-005,RuneEdge,Combat,flowing edge and glyph sequence,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_RuneEdge (not matched to 420-animation list),UNMAPPED
+FF-VFX-006,FrostCleave,Combat,cut that grows crystals then shatters,01,T_VFX_Atlas_4x4; SM_FF_IceCrystal,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_FrostCleave (not matched to 420-animation list),UNMAPPED
+FF-VFX-041,EmberBrand,Combat,Spellblade: branded mark that burns along a seam,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-042,StormCharge,Combat,Spellblade: arcs crawling hilt to tip,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-043,StoneEdge,Combat,Spellblade: rock plates assembling on the blade,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-044,GaleRend,Combat,Spellblade: crescent that detaches and travels,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-045,MirrorWard,Combat,Spellblade: rotating glyph plates catching a projectile,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-046,SiphonCut,Combat,Spellblade: threads pulled from target into blade,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-047,PhaseStep,Combat,Spellblade: body dissolving into glyph strips,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-048,SealBreak,Combat,Spellblade: layered circles cracking in sequence,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-007,IaiAfterline,Combat,thin draw line then late cut,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_IaiAfterline (not matched to 420-animation list),UNMAPPED
+FF-VFX-008,ReturnEcho,Combat,three delayed cuts released on sheathe,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_ReturnEcho (not matched to 420-animation list),UNMAPPED
+FF-VFX-049,MoonArc,Combat,Katana: hairline semicircle that narrows from both ends,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-050,RainDraw,Combat,Katana: vertical slivers falling after a pass,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-051,PassingCut,Combat,Katana: line appears behind the attacker,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-052,WaterSheen,Combat,Katana: wet edge flicking a droplet arc,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-053,DeflectNeedle,Combat,Katana: pin spark along blade spine,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-054,ChibaShake,Combat,Katana: blood groove flick that stains ground,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-055,StillStance,Combat,Katana: settling dust freezes then drops,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-056,FinalBreath,Combat,Katana: screen-thin line with silence ring,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-009,SkullfallCrush,Combat,heavy smear and split earth,01,T_VFX_Atlas_4x4; SM_FF_RockShard,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_SkullfallCrush (not matched to 420-animation list),UNMAPPED
+FF-VFX-010,SparkDrag,Combat,ground grinding into upswing,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_SparkDrag (not matched to 420-animation list),UNMAPPED
+FF-VFX-057,WhirlwindCleave,Combat,Greatsword: widening dust torus,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-058,PommelBreak,Combat,Greatsword: short blunt star with chips,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-059,ShoulderCharge,Combat,Greatsword: bow wave of dirt,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-060,GuardWall,Combat,"Greatsword: blade planted, sparks sheet upward",planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-061,ReapingSweep,Combat,Greatsword: wide horizontal debris fan,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-062,Earthbite,Combat,Greatsword: blade stuck then torn free with clods,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-063,MomentumStack,Combat,Greatsword: air streaks building around the blade,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-064,ExecutionerDrop,Combat,Greatsword: leap shadow then crater ring,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-011,SmokeStep,Combat,smoke exit and afterimages,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_SmokeStep (not matched to 420-animation list),UNMAPPED
+FF-VFX-012,UmbralCollapse,Combat,light drained into void,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_UmbralCollapse (not matched to 420-animation list),UNMAPPED
+FF-VFX-065,TwinFang,Combat,Rogue: paired short stabs with offset flicks,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-066,CaltropScatter,Combat,Rogue: metal points bouncing to rest,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-067,PoisonCoat,Combat,Rogue: viscous drips along dagger,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-068,ShadowTether,Combat,Rogue: dark ribbon snapping taut,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-069,MistWalk,Combat,Rogue: silhouette visible only as smoke disturbance,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-070,BackstabMark,Combat,Rogue: eye-like slit opening on target,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-071,SmokeBomb,Combat,Rogue: expanding low fog with hard edge for gameplay,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-072,Feint,Combat,Rogue: false afterimage that shatters,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-013,EmberLance,Combat,"layered arrays, flame flight, smoke column",01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_EmberLance (not matched to 420-animation list),UNMAPPED
+FF-VFX-014,ForkedVerdict,Combat,telegraph arrays and branching strike,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_ForkedVerdict (not matched to 420-animation list),UNMAPPED
+FF-VFX-073,GlacierWall,Combat,Mage: wall erupting segment by segment,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-074,TidalSurge,Combat,Mage: advancing water front with spray lip,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-075,Cyclone,Combat,Mage: rotating column that carries debris,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-076,MeteorFall,Combat,"Mage: shadow telegraph, fire trail, crater",planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-077,ArcaneMissiles,Combat,Mage: curved homing motes with glyph wakes,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-078,SolarPrism,Combat,Mage: converging light shafts,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-079,GravityWell,Combat,Mage: particles orbit then spiral in,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-080,ThornCircle,Combat,Mage: roots bursting along a ring,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-015,VerdantThread,Combat,seeking vines and mending pulse,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_VerdantThread (not matched to 420-animation list),UNMAPPED
+FF-VFX-016,DawnRite,Combat,rite circle with candle pillars,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_DawnRite (not matched to 420-animation list),UNMAPPED
+FF-VFX-081,Cleanse,Combat,Healer: dark flecks lifted off and dissolving upward,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-082,SpiritLantern,Combat,Healer: orbiting lantern that drips motes,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-083,GraceShield,Combat,Healer: petal shell closing around ally,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-084,Revive,Combat,Healer: threads weaving a silhouette from feet up,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-085,PrayerBell,Combat,Healer: concentric chime rings with dust response,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-086,LifeSpring,Combat,Healer: water and leaf fountain,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-087,SharedPulse,Combat,Healer: heartbeat beam between party members,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-088,Sanctify,Combat,Healer: ground script writing itself outward,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-017,WokFlare,Combat,flare and tossed spice,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_WokFlare (not matched to 420-animation list),UNMAPPED
+FF-VFX-018,BrothBurst,Combat,broth sheet and steam billow,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_BrothBurst (not matched to 420-animation list),UNMAPPED
+FF-VFX-089,CleaverFlurry,Combat,Chef: chopped bits and board dust,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-090,SaltVolley,Combat,Chef: granular cone that skitters,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-091,HoneyGlaze,Combat,Chef: stretching sticky strands,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-092,PepperCloud,Combat,Chef: sneeze-inducing swirl with edges,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-093,IceSorbet,Combat,Chef: frosted swirl scoop trail,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-094,FeastAura,Combat,Chef: aroma ribbons drifting to allies,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-095,BakedShell,Combat,Chef: crust forming and cracking off,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-096,LadleSpin,Combat,Chef: liquid ring around the chef,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-019,GaleShot,Combat,spiral wind and leaf wake,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_GaleShot (not matched to 420-animation list),UNMAPPED
+FF-VFX-020,Splinterfall,Combat,string hum and wood splinters,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_Splinterfall (not matched to 420-animation list),UNMAPPED
+FF-VFX-097,ArrowRain,Combat,Archer: shadow dots then angled volley,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-098,PinningShot,Combat,Archer: arrow stakes a dust tether,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-099,Ricochet,Combat,Archer: bounce flashes along a zigzag,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-100,PiercingGale,Combat,Archer: straight tunnel of cleared dust,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-101,TrapSnare,Combat,Archer: coiled wire springing up,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-102,ScoutFalcon,Combat,Archer: feather wake on circling path,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-103,DrawCharge,Combat,Archer: air condensing on arrowhead,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-104,Broadhead,Combat,Archer: wide cut fan on impact,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-021,SigilArrow,Combat,waypoint sigils and delayed seal,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_SigilArrow (not matched to 420-animation list),UNMAPPED
+FF-VFX-022,TideArrow,Combat,water shaft and burst sheet,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_TideArrow (not matched to 420-animation list),UNMAPPED
+FF-VFX-105,StarSplit,Combat,ArcaneArcher: arrow dividing into mirrored paths,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-106,RiftArrow,Combat,ArcaneArcher: enter and exit slits,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-107,VineArrow,Combat,ArcaneArcher: impact grows a binding lattice,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-108,ThunderPin,Combat,ArcaneArcher: beam between two planted arrows,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-109,FrostBloom,Combat,ArcaneArcher: arrow opens a crystal flower,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-110,GravityShaft,Combat,ArcaneArcher: trail that drags particles along,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-111,GlyphQuiver,Combat,ArcaneArcher: orbiting arrows assembling from light,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-112,EclipseShot,Combat,ArcaneArcher: arrow casting a moving shadow strip,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-023,BulwarkDome,Combat,hex barrier with local hit flashes,01,T_VFX_Atlas_4x4; ,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_BulwarkDome (not matched to 420-animation list),UNMAPPED
+FF-VFX-024,FaultLine,Combat,seam warning and rising teeth,01,T_VFX_Atlas_4x4; SM_FF_RockShard,Original; authored or script-generated for Frostfall,Project-owned; no third-party assets,User.Direction; User.Severity; User.WeaponWeight; User.AttackSpeed; User.SurfaceType; User.DensityScale,Low-Cinematic (untested),WebGL approximation,Spec only; Niagara system NOT built,Not tested,proposed: AN_FaultLine (not matched to 420-animation list),UNMAPPED
+FF-VFX-113,TauntRoar,Combat,Tank: jagged pressure rings toward camera,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-114,AnchorStance,Combat,Tank: stones rising to brace the legs,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-115,ShieldThrow,Combat,Tank: spinning disc wake and return,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-116,IronChain,Combat,Tank: links dragging sparks to pull target,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-117,Aftershock,Combat,Tank: secondary cracks glowing in turn,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-118,StoneSkin,Combat,Tank: plates orbit then lock to armour,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-119,LastStand,Combat,Tank: cracked aura shedding flakes,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-120,Rampart,Combat,Tank: interlocking wall rising from soil,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-121,Ignite,Elemental,Fire: flame catching along a surface mask,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-122,FlameWall,Elemental,Fire: curtain with rolling crest,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-123,AshVortex,Elemental,Fire: upward spiral of glowing ash,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-124,CinderMine,Elemental,Fire: pulsing crust that bursts,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-125,HeatWave,Elemental,Fire: invisible refraction front with scorch,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-126,LavaSpit,Elemental,Fire: arcing globs that cool to stone,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-127,FreezeShell,Elemental,Ice: crust closing from feet,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-128,IcicleVolley,Elemental,Ice: forming overhead then dropping,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-129,RimePath,Elemental,Ice: frost fingers racing on ground,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-130,ShatterNova,Elemental,Ice: frozen shell exploding in facets,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-131,HailOrbit,Elemental,Ice: clattering ring of stones,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-132,FrostBreath,Elemental,Ice: cone of crystals that settle,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-133,BubblePrison,Elemental,Water: wobbling membrane sphere,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-134,WhipStream,Elemental,Water: elastic ribbon with drips,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-135,Geyser,Elemental,Water: column with falling curtain,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-136,RainSpears,Elemental,Water: droplets elongating into points,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-137,Undertow,Elemental,Water: inward spiral on a surface,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-138,MistVeil,Elemental,Water: layered drifting sheets,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-139,VacuumBlade,Elemental,Wind: transparent crescent cutting grass,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-140,Updraft,Elemental,Wind: rising helix lifting props,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-141,GustCone,Elemental,Wind: streaks bending foliage,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-142,TempestEye,Elemental,Wind: calm centre with fast rim,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-143,FeatherStep,Elemental,Wind: soft puffs under each stride,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-144,ShearLine,Elemental,Wind: two opposed flows,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-145,PillarRise,Elemental,Earth: hex columns in sequence,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-146,BoulderRoll,Elemental,Earth: rolling mass with crumbs,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-147,SandBlind,Elemental,Earth: granular sheet toward camera,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-148,MudGrasp,Elemental,Earth: viscous hands from ground,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-149,CrystalVein,Elemental,Earth: seams lighting along a path,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-150,GravelArmor,Elemental,Earth: swarm settling on body,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-151,BallSpark,Elemental,Lightning: wandering orb with licks,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-152,GroundCurrent,Elemental,Lightning: crawling surface arcs,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-153,StaticField,Elemental,Lightning: hair-thin arcs between nearby props,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-154,Thunderclap,Elemental,Lightning: shock dome with delayed boom ring,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-155,RailLine,Elemental,Lightning: charge dots then instant beam,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-156,ChainHop,Elemental,Lightning: bolt walking target to target,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-157,Sunshaft,Elemental,Light: descending beam with dust,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-158,LensWard,Elemental,Light: prism shield splitting beams,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-159,AfterglowMark,Elemental,Light: lingering silhouette print,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-160,RadiantLances,Elemental,Light: converging rays,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-161,PurgingRing,Elemental,Light: wave that erases dark decals,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-162,LanternSeed,Elemental,Light: growing soft source casting long shadows,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-163,ShadowPool,Elemental,Darkness: surface that swallows feet,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-164,GraspingSilhouettes,Elemental,Darkness: flat hands crawling,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-165,NightVeil,Elemental,Darkness: dome that dims what is inside,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-166,DevouringMaw,Elemental,Darkness: jagged negative shape snapping,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-167,EchoCurse,Elemental,Darkness: delayed dark copy of movement,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-168,LightTheft,Elemental,Darkness: nearby embers bend away into target,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-169,LeyLines,Elemental,Arcane: nodes connecting across the floor,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-170,TimeStutter,Elemental,Arcane: particles freezing and rewinding,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-171,PolyhedronCage,Elemental,Arcane: rotating wire solid,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-172,ScriptStorm,Elemental,Arcane: loose glyphs forming a sentence,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-173,PortalIris,Elemental,Arcane: segmented aperture,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-174,ManaBurn,Elemental,Arcane: glyphs peeling off a body,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-175,SporeBloom,Elemental,Nature: caps popping into drifting spores,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-176,BrambleCage,Elemental,Nature: thorned arcs closing,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-177,Swarm,Elemental,Nature: flocking insects with cohesion,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-178,PollenTrance,Elemental,Nature: slow spiral haze,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-179,RootSpike,Elemental,Nature: tapered roots piercing up,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-180,SeasonsTurn,Elemental,Nature: leaf ring budding then falling,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-181,Hearthfire,Environment,Hearth: log bed flame with sparks,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-182,Torch,Environment,Hearth: wind leaning flame,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-183,Brazier,Environment,Hearth: coal shimmer,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-184,Candlecluster,Environment,Hearth: tiny flicker and wax smoke,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-185,Chimney,Environment,Hearth: wind sheared smoke,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-186,Forge,Environment,Hearth: hammer spark showers,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-187,Campfirecollapse,Environment,Hearth: log slump burst,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-188,Lanternmoths,Environment,Hearth: insects orbiting light,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-189,Waterfallsheet,Environment,Water features: falling ribbons,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-190,Waterfallbasemist,Environment,Water features: rolling spray,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-191,Streamfoam,Environment,Water features: drifting patches,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-192,Fountain,Environment,Water features: parabolic jets,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-193,Cavedrip,Environment,Water features: single drops and rings,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-194,Hotspring,Environment,Water features: lazy steam,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-195,Shoresplash,Environment,Water features: wave lapping burst,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-196,Wellripple,Environment,Water features: echo rings,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-197,Fireflies,Environment,Wilds: blinking wander,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-198,Fallingleaves,Environment,Wilds: tumbling flutter,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-199,Pollenmotes,Environment,Wilds: sunbeam drift,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-200,Birdflush,Environment,Wilds: startled flock,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-201,Butterflies,Environment,Wilds: paired erratic flight,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-202,Grassseeds,Environment,Wilds: wind carried tufts,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-203,Swampgas,Environment,Wilds: bubbling pockets,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-204,Cavebats,Environment,Wilds: burst stream,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-205,Dustshafts,Environment,Ruins: motes in light,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-206,Crumblingmasonry,Environment,Ruins: periodic pebble fall,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-207,Cobwebsway,Environment,Ruins: strands drifting,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-208,Runestoneidle,Environment,Ruins: slow glyph breathing,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-209,Bonedust,Environment,Ruins: ankle high swirl,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-210,Oldbannershed,Environment,Ruins: cloth fibres,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-211,Sealeddoorhum,Environment,Ruins: edge dust jitter,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-212,Ghostcandle,Environment,Ruins: flame burning downward,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-213,Lavabubble,Environment,Frontier: swell and pop,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-214,Emberfield,Environment,Frontier: ground cracks venting,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-215,Icecreak,Environment,Frontier: snow puff from crevasse,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-216,Auroraveil,Environment,Frontier: sky curtains,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-217,Sanddevil,Environment,Frontier: small wandering twister,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-218,Geothermalvent,Environment,Frontier: pulsed steam jet,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-219,Crystalcaveglint,Environment,Frontier: view dependent sparkle,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-220,Volcanicashdrift,Environment,Frontier: heavy slow fall,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-221,Lightrain,Weather,sparse streaks,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-222,Heavyrain,Weather,layered streaks and splash grid,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-223,Stormrain,Weather,gusting slanted sheets,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-224,Roofrunoff,Weather,edge curtains,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-225,Surfacesplashes,Weather,collision crowns,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-226,Puddledrops,Weather,ring ripples,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-227,Wetdripoffgear,Weather,socket drips,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-228,Snowfallcalm,Weather,wandering flakes,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-229,Snowflurry,Weather,swirling pockets,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-230,Blizzard,Weather,near-ground streaming snow,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-231,Grounddrift,Weather,snow snakes,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-232,Roofsnowslide,Weather,clumps dropping,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-233,Hail,Weather,bouncing pellets,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-234,Sleet,Weather,mixed streak and pellet,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-235,Groundfog,Weather,height bound wisps,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-236,Valleyfogbank,Weather,slow volume front,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-237,Seamist,Weather,horizontal veils,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-238,Dustgust,Weather,wave of grit,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-239,Leafgust,Weather,lifted litter spiral,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-240,Sandstorm,Weather,dense directional wall,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-241,Lightningskyflash,Weather,cloud lit from within,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-242,Distantbolt,Weather,horizon strike,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-243,Rainbowshafts,Weather,post-rain light bands,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-244,Steamoffdryingground,Weather,patchy vapour,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-245,Coldbreathwind,Weather,vapour torn sideways,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-246,Coldbreath,Character,exhale puffs,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-247,Sweatbeads,Character,forehead drips,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-248,Footstepdust,Character,heel puffs,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-249,Footstepsnow,Character,clumps and print,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-250,Footstepmud,Character,splat and suction,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-251,Footstepwater,Character,crown and wake,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-252,Sprintstreaks,Character,heel kicked debris,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-253,Jumptakeoff,Character,crouch ring,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-254,Hardlanding,Character,radial grit,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-255,Slide,Character,skid sheet,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-256,Levelup,Character,rising armour glints,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-257,Lowhealth,Character,falling red-dark motes,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-258,Poisoned,Character,green-brown bubbles off skin,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-259,Burning,Character,flames clinging to limbs,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-260,Frozen,Character,rime and shiver flakes,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-261,Shocked,Character,twitching micro arcs,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-262,Cursed,Character,inverted rising smoke,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-263,Blessed,Character,slow halo dust,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-264,Stunned,Character,orbiting chips,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-265,Silenced,Character,broken glyph at throat,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-266,Drunk,Character,lazy bubbles,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-267,Exhausted,Character,steam off shoulders,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-268,Swimwake,Character,V wake and bubbles,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-269,Respawn,Character,body assembled from drifting ash,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-270,Mountsummon,Character,hoofprints arriving before the mount,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-271,Lootglint,Interaction,periodic edge sweep,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-272,Pickup,Interaction,item arcs into bag,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-273,Chestopen,Interaction,dust spill and light leak,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-274,Orestrike,Interaction,chips and sparks,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-275,Woodchop,Interaction,wedge chips and bark,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-276,Herbgather,Interaction,leaf snap and pollen,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-277,Fishingbite,Interaction,float splash rings,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-278,Anvilcraft,Interaction,rhythmic spark fans,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-279,Alchemybrew,Interaction,bubbles and colour-neutral vapour,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-280,Cookingpotidle,Interaction,lid steam bursts,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-281,Doorpush,Interaction,hinge dust,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-282,Leverpull,Interaction,chain dust cascade,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-283,Waystoneattune,Interaction,stones orbit then seat,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-284,Questmarker,Interaction,grounded banner motes,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-285,Tradeconfirm,Interaction,coin glints,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-286,Arrowstick,Interaction,quiver wobble and splinter,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-287,Glassbreak,Interaction,thin facets,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-288,Cratebreak,Interaction,planks and nails,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-289,Waterpickup,Interaction,scoop splash,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-290,Trapdisarm,Interaction,spring release puff,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-291,KingdomAwakening,Cinematic,ley lines lighting a landscape,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-292,DragonBreathSetPiece,Cinematic,volumetric fire with ash fall,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-293,Avalanche,Cinematic,rolling powder front,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-294,EclipseRitual,Cinematic,sky ring and reversed embers,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-295,GateCollapse,Cinematic,layered masonry dust,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-296,FrostKingArrival,Cinematic,frost creeping across the lens-safe frame,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-297,SunriseBanner,Cinematic,god rays through drifting snow,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-298,SoulRelease,Cinematic,many threads ascending,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-299,SiegeImpact,Cinematic,rock strike with delayed debris rain,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED
+FF-VFX-300,FinalBlade,Cinematic,slowed spark field frozen around one cut,planned,,,,,TBD,Not started,Not imported,Not tested,UNMAPPED,UNMAPPED

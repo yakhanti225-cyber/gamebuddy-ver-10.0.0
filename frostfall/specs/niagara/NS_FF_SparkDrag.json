@@ -1,0 +1,205 @@
+{
+ "asset_id": "FF-VFX-010",
+ "system": "NS_FF_SparkDrag",
+ "thai_name": "ลากคมประกายไฟ",
+ "class_": "Greatsword",
+ "element": "Physical",
+ "gameplay_cue": "GameplayCue.FF.Greatsword.SparkDrag",
+ "units": "preview metres, Y up, +X forward. Unreal = (x, z, y) * 100 cm",
+ "anim": {
+  "type": "drag",
+  "notify_windup_s": 0.0,
+  "notify_active_s": 0.25,
+  "notify_contact_s": 0.95,
+  "end_s": 1.7
+ },
+ "sync": "emitter follows weapon tip socket; disabled when tip leaves ground",
+ "user_params": {
+  "User.Direction": "Vector",
+  "User.Severity": "Float 0..1",
+  "User.WeaponWeight": "Float 0..1",
+  "User.AttackSpeed": "Float (time scale)",
+  "User.SurfaceType": "Int",
+  "User.DensityScale": "Float"
+ },
+ "response_rules": {
+  "spawn_count": "base * DensityScale * lerp(0.7,1.3,Severity)",
+  "shake_and_debris": "* lerp(0.6,1.4,WeaponWeight)",
+  "playback": "AttackSpeed scales anticipation and trail only"
+ },
+ "effect_type": "EFT_FF_Combat",
+ "pooling": "AutoRelease",
+ "fixed_bounds_cm": [
+  -400,
+  -400,
+  -50,
+  500,
+  400,
+  400
+ ],
+ "significance": "distance to local view; own player first",
+ "cull_distance_cm": 6000,
+ "emitters": [
+  {
+   "emitter": "E00_Scrapeline",
+   "renderer": "Ribbon",
+   "stage": "trail",
+   "sim": "CPU",
+   "start_s": 0.25,
+   "duration_s": 0.75,
+   "cull_priority": "standard",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "path": {
+     "type": "line",
+     "a": [
+      -1.1,
+      0.03,
+      0.45
+     ],
+     "b": [
+      1.35,
+      0.05,
+      0.25
+     ],
+     "bend": 0.0,
+     "waves": 0
+    },
+    "width": 0.06,
+    "col": "#7a2d0c",
+    "core": "#ffb45c",
+    "style": "heavy"
+   }
+  },
+  {
+   "emitter": "E01_Grindingshower",
+   "renderer": "Sprite",
+   "stage": "trail",
+   "sim": "CPU",
+   "start_s": 0.25,
+   "duration_s": 0.75,
+   "cull_priority": "standard",
+   "burst_count": 160,
+   "collision": "CPU plane/scene depth",
+   "sprite_atlas_cell": 1,
+   "source_values": {
+    "count": 160,
+    "at": [
+     -1.1,
+     0.05,
+     0.45
+    ],
+    "shape": "line",
+    "to": [
+     1.35,
+     0.05,
+     0.25
+    ],
+    "ordered": true,
+    "dir": [
+     -0.7,
+     0.7,
+     0.15
+    ],
+    "cone": 0.45,
+    "speed": [
+     1.2,
+     4
+    ],
+    "g": -9.8,
+    "life": [
+     0.15,
+     0.45
+    ],
+    "size": [
+     0.016,
+     0.005
+    ],
+    "spr": 1,
+    "stretch": 0.045,
+    "col": "#ffd28a",
+    "col2": "#b23c08",
+    "add": true,
+    "bounce": 0.4
+   }
+  },
+  {
+   "emitter": "E02_Upswing",
+   "renderer": "Ribbon",
+   "stage": "trail",
+   "sim": "CPU",
+   "start_s": 0.93,
+   "duration_s": 0.22,
+   "cull_priority": "essential (never culled)",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": null,
+   "source_values": {
+    "path": {
+     "type": "arc",
+     "c": [
+      0.55,
+      1.0,
+      0
+     ],
+     "r": 1.2,
+     "a0": -1.4,
+     "a1": 1.2,
+     "tilt": 1.5708
+    },
+    "width": 0.4,
+    "col": "#553a2a",
+    "core": "#e8b47c",
+    "style": "heavy"
+   }
+  },
+  {
+   "emitter": "E03_Scorchedgouge",
+   "renderer": "DecalComponent",
+   "stage": "decal",
+   "sim": "CPU",
+   "start_s": 0.4,
+   "duration_s": 1.3,
+   "cull_priority": "cosmetic",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": 14,
+   "source_values": {
+    "at": [
+     0.3,
+     0,
+     0.35
+    ],
+    "size": 1.2,
+    "spr": 14,
+    "col": "#140b06",
+    "stretchx": 2.2
+   }
+  },
+  {
+   "emitter": "E04_Launchburst",
+   "renderer": "Sprite",
+   "stage": "contact",
+   "sim": "CPU",
+   "start_s": 0.95,
+   "duration_s": 0.09,
+   "cull_priority": "standard",
+   "burst_count": 1,
+   "collision": "none",
+   "sprite_atlas_cell": 15,
+   "source_values": {
+    "at": [
+     1.5,
+     0.7,
+     0
+    ],
+    "size": 0.7,
+    "spr": 15,
+    "col": "#ffd9a8"
+   }
+  }
+ ],
+ "status": "Specification only. Not authored or tested in Unreal."
+}
