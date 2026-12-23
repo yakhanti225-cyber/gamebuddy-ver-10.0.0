@@ -58,20 +58,21 @@ def surface_samples(blade, n, rng):
 
 def frost(blade, mat):
     """hoarfrost: thousands of tiny blades of ice, thick at the guard and along the edge, ragged further out"""
-    rng = np.random.default_rng(11); pts, nrm, v = surface_samples(blade, 20000 if DRAFT else 130000, rng)
+    rng = np.random.default_rng(11); pts, nrm, v = surface_samples(blade, 60000 if DRAFT else 420000, rng)
     x0, x1 = v[:, 0].min(), v[:, 0].max(); u = (pts[:, 0]-x0)/(x1-x0)
     # height within the blade: 0 = lower (cutting) side
     bins = np.linspace(x0, x1, 80); lo = np.array([v[(v[:, 0] >= a-.1) & (v[:, 0] <= a+.1), 2].min() for a in bins])
     hi = np.array([v[(v[:, 0] >= a-.1) & (v[:, 0] <= a+.1), 2].max() for a in bins])
     h = (pts[:, 2]-np.interp(pts[:, 0], bins, lo))/(np.interp(pts[:, 0], bins, hi)-np.interp(pts[:, 0], bins, lo)+1e-6)
     patch = K.fbm(pts[:, 0]*2.2, pts[:, 2]*7, 5, 81)
-    cover = np.clip(1.15 - u*1.7 + (patch-.5)*2.6, 0, 1) + .55*np.exp(-(h/.12)**2)*np.clip(1-u*1.2, 0, 1)
+    cover = np.clip(.85 - u*1.7 + (patch-.5)*2.6, 0, 1) + .55*np.exp(-(h/.12)**2)*np.clip(1-u*1.2, 0, 1)
     cover *= smooth((patch), .36, .56) + .08
+    cover = cover*smooth(K.fbm(pts[:, 0]*11, pts[:, 2]*30, 4, 83), .34, .60)   # breaks into small clumps
     keep = rng.random(len(pts)) < np.clip(cover, 0, 1)
     verts, faces = [], []
     for p, n_, cv in zip(pts[keep], nrm[keep], np.clip(cover[keep], 0, 1)):
         d = n_ + rng.normal(0, .55, 3); d /= np.linalg.norm(d)
-        ln = float(rng.lognormal(-4.25, .5))*(.5+cv); w = ln*.19
+        ln = float(rng.lognormal(-5.35, .45))*(.5+cv); w = ln*.16
         s = np.cross(d, rng.normal(0, 1, 3)); s /= np.linalg.norm(s); t = np.cross(d, s); j = len(verts)
         verts += [p+s*w, p-s*.5*w+t*.87*w, p-s*.5*w-t*.87*w, p+d*ln]
         faces += [(j, j+1, j+3), (j+1, j+2, j+3), (j+2, j, j+3)]
@@ -83,7 +84,7 @@ def smooth(x, a, b):
 
 def ice_mat():
     m = M("Rime"); m.put(m.b.inputs["Base Color"], (.82, .87, .92)); m.put(m.b.inputs["Roughness"], .22)
-    m.b.inputs["IOR"].default_value = 1.31; m.b.inputs["Transmission Weight"].default_value = .45
+    m.b.inputs["IOR"].default_value = 1.31; m.b.inputs["Transmission Weight"].default_value = .6
     m.b.inputs["Subsurface Weight"].default_value = 0.0
     return m.m
 
