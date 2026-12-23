@@ -7,17 +7,20 @@ from living_rune_hero import OUT, DRAFT, M, mesh, loft, grid_faces, fbm, smooth,
 rng = np.random.default_rng(3)
 
 # blade runs along +Z, edge towards +X, flat faces +-Y
-HABAKI, TIP = 0.0, 7.3
-def sori(z): return -0.42*np.sin(np.clip(z/TIP, 0, 1)*math.pi*.62)**1.6 - .02*z      # spine side bends back
+HABAKI, TIP = 0.0, 7.1
+def sori(z):
+    """Katana curve: the cutting edge (+X) is the convex side, the tip sweeps back towards the spine.
+    The same arc runs on into the grip."""
+    return -0.70*(np.clip(z, -3.0, TIP*1.08)/TIP)**2
 def half_width(z):
-    w = .165 - .045*np.clip(z/TIP, 0, 1)
-    k = np.clip((TIP-z)/.55, 0, 1)                                                   # kissaki
-    return w*np.where(z > TIP-.55, np.sqrt(np.clip(1-(1-k)**2, 0, 1)), 1.0)
+    w = .160 - .050*np.clip(z/TIP, 0, 1)
+    k = np.clip((TIP-z)/.42, 0, 1)                                                   # kissaki
+    return w*np.where(z > TIP-.42, np.sqrt(np.clip(1-(1-k)**2, 0, 1)), 1.0)
 
 def blade(mat):
     nz, nu = (700, 90) if DRAFT else (1900, 180)
     Z = np.linspace(0, TIP, nz)[:, None]*np.ones((1, nu)); u = np.linspace(0, 1, nu)[None, :]*np.ones((nz, 1))   # 0 spine .. 1 edge
-    hw = half_width(Z) + .0006; spine = sori(Z) - (.165 - .045*Z/TIP)
+    hw = half_width(Z) + .0006; spine = sori(Z) - (.160 - .050*Z/TIP)
     X = spine + u*2*hw
     T = (.036 - .016*Z/TIP)*np.clip((TIP-Z)/.5, .05, 1)**.5
     ridge = .42
@@ -79,15 +82,15 @@ def ring_stack(name, profile, mat, nr=96, sharp=35, off=0.0):
 def tsuba(iron, brass):
     nr, nrad = 192, 60; a = np.linspace(0, 2*math.pi, nr, endpoint=False); t = np.linspace(0, 1, nrad)
     T, A = np.meshgrid(t, a, indexing="ij")
-    R = .46*(1 + .035*np.cos(6*A))                                                   # six-lobed, a snow flower
+    R = .385*(1 + .035*np.cos(6*A))                                                   # six-lobed, a snow flower
     inner = .12
     r = inner + (R-inner)*T
     X, Y = r*np.cos(A), r*np.sin(A)*.93
     relief = np.zeros_like(r)
     for k in range(6):                                                               # engraved frost boughs
         d = np.angle(np.exp(1j*(A - k*math.pi/3)))
-        relief += np.exp(-((r*d)/.011)**2)*(r > .2)*(r < .40)
-        for rr in (.26, .33): relief += np.exp(-(((r-rr) - np.abs(r*d)*.8)/.009)**2)*(np.abs(r*d) < .055)
+        relief += np.exp(-((r*d)/.011)**2)*(r > .18)*(r < .335)
+        for rr in (.22, .28): relief += np.exp(-(((r-rr) - np.abs(r*d)*.8)/.009)**2)*(np.abs(r*d) < .055)
     relief = np.clip(relief, 0, 1)
     h = .045 + .02*np.exp(-((T-.93)/.045)**2) - .012*relief + (fbm(X*30, Y*30, 4, 61)-.5)*.006
     h = np.where(T > .985, h*.6, h)
@@ -100,18 +103,18 @@ def tsuba(iron, brass):
 
 def handle(wrap, skin, iron, brass):
     ring_stack("Habaki", [(-.045, .186, .058, .5), (.30, .178, .052, .5), (.34, .165, .042, .6)], brass, off=-.004)
-    ring_stack("Seppa", [(-.052, .215, .10, .9), (-.036, .215, .10, .9)], brass)
-    ring_stack("Seppa2", [(-.146, .215, .10, .9), (-.128, .215, .10, .9)], brass)
-    ring_stack("Fuchi", [(-.34, .178, .116, .75), (-.32, .19, .126, .75), (-.165, .19, .126, .75), (-.148, .18, .118, .75)], iron)
+    ring_stack("Seppa", [(-.052, .225, .155, .9), (-.036, .225, .155, .9)], brass)
+    ring_stack("Seppa2", [(-.146, .225, .155, .9), (-.128, .225, .155, .9)], brass)
+    ring_stack("Fuchi", [(-.34, .196, .140, .75), (-.32, .208, .150, .75), (-.165, .208, .150, .75), (-.148, .196, .142, .75)], iron)
     z0, z1 = -2.45, -.34
     nz, nr = 700, 128; z = np.linspace(z0, z1, nz); a = np.linspace(0, 2*math.pi, nr, endpoint=False); Z, A = np.meshgrid(z, a, indexing="ij")
     waist = 1 - .07*np.sin((Z-z0)/(z1-z0)*math.pi)
     c, s = np.cos(A), np.sin(A)
-    core = lambda k: np.stack([k*.162*waist*np.sign(c)*np.abs(c)**.8, k*.105*waist*np.sign(s)*np.abs(s)**.8, Z], -1)
+    core = lambda k: np.stack([k*.180*waist*np.sign(c)*np.abs(c)**.8, k*.128*waist*np.sign(s)*np.abs(s)**.8, Z], -1)
     nodes = fbm(Z*60, A*26, 2, 71)
     loft("Samegawa", core(.93 + .07*smooth(.45, .7, nodes)), skin)                  # ray skin under the wrap
     # ito: two crossing flat cords leave diamond windows on the broad faces
-    x = .162*np.sign(c)*np.abs(c)**.8; period, band = .34, .118
+    x = .180*np.sign(c)*np.abs(c)**.8; period, band = .34, .118
     k = np.ones_like(Z)*.93
     for sign in (1, -1):
         ph = ((Z + sign*x*np.sign(s+1e-9)*.82)/period) % 1.0; d = np.abs(ph-.5)*period
@@ -121,8 +124,8 @@ def handle(wrap, skin, iron, brass):
     k = np.where(np.abs(c) > .93, np.maximum(k, 1.05 + .012*np.sin(Z*190)), k)       # solid along the narrow sides
     loft("Ito", core(k), wrap, sharp=55)
     for zc, side in ((-1.02, 1), (-1.72, -1)):                                       # menuki
-        ring_stack("Menuki", [(zc-.13, .004, .002, 1), (zc-.07, .034, .018, 1), (zc, .046, .026, 1), (zc+.07, .030, .016, 1), (zc+.13, .004, .002, 1)], brass, 40).location.y = side*.108
-    ring_stack("Kashira", [(-2.64, .05, .03, 1), (-2.62, .13, .08, .8), (-2.57, .175, .112, .75), (-2.45, .18, .116, .75), (-2.43, .168, .108, .75)], iron)
+        ring_stack("Menuki", [(zc-.13, .004, .002, 1), (zc-.07, .034, .018, 1), (zc, .046, .026, 1), (zc+.07, .030, .016, 1), (zc+.13, .004, .002, 1)], brass, 40).location.y = side*.132
+    ring_stack("Kashira", [(-2.64, .05, .03, 1), (-2.62, .14, .095, .8), (-2.57, .192, .136, .75), (-2.45, .198, .141, .75), (-2.43, .186, .132, .75)], iron)
 
 # ---------- spell: ribbons, mist, ice shards, motes ----------
 def emit_mat(name, color, strength, alpha_attr=True, noise_break=True):
@@ -155,8 +158,8 @@ def mist():
     pv.inputs["Emission Color"].default_value = (.08, .42, 1.0, 1)
     geo = m.n("ShaderNodeSeparateXYZ"); m.put(geo.inputs[0], m.co)
     zt = m.math("DIVIDE", geo.outputs[2], TIP)
-    cx = m.math("MULTIPLY", m.math("POWER", m.math("ABSOLUTE", m.math("SINE", m.math("MULTIPLY", m.rng(zt, 0, 1), 1.948))), 1.6), -.42)
-    dx = m.math("SUBTRACT", geo.outputs[0], m.math("SUBTRACT", cx, m.math("MULTIPLY", geo.outputs[2], .02)))
+    cx = m.math("MULTIPLY", m.math("MULTIPLY", zt, zt), -.70)
+    dx = m.math("SUBTRACT", geo.outputs[0], cx)
     d = m.math("SQRT", m.math("ADD", m.math("MULTIPLY", dx, dx), m.math("MULTIPLY", geo.outputs[1], geo.outputs[1])))
     # wisps drawn upwards: stretched turbulence eats into a soft column
     nz = m.noise(1.0, (4.2, 4.2, 1.15), 7, .66)
@@ -217,9 +220,26 @@ def main():
     iron = flat("Iron", (.045, .04, .038), .45, 1.0, .004); wrap = flat("Silk", (.012, .022, .045), .62, 0, .0025, 150)
     skin = flat("Rayskin", (.62, .60, .54), .42, 0, .002, 90)
     blade(steel); tsuba(iron, brass); handle(wrap, skin, iron, brass)
+    for ob in bpy.data.objects:                                                      # bend the grip along the blade's arc
+        if ob.type == "MESH" and ob.name != "Blade" and not ob.name.startswith("Tsuba"):
+            for v in ob.data.vertices:
+                if v.co.z < 0: v.co.x += float(sori(v.co.z))
     core = emit_mat("RibbonCore", (.45, .85, 1.0), 5.0); soft = emit_mat("RibbonSoft", (.04, .30, 1.0), 2.4)
     for ph, turns, rad, wd in ((0.3, 2.3, .34, .020), (2.6, 1.7, .46, .012), (4.4, 2.9, .27, .009)): ribbon(core, -.25, TIP+.35, turns, ph, rad, wd)
     for ph, turns, rad, wd in ((1.2, 1.5, .40, .13), (3.7, 2.1, .32, .09)): ribbon(soft, -.2, TIP+.2, turns, ph, rad, wd)
+    if "--shape" in sys.argv:
+        sc.render.engine = "CYCLES"
+        w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
+        w.node_tree.nodes["Background"].inputs[0].default_value = (.35, .36, .38, 1)
+        area("k", (-4, -6, 6), (0, 0, 2), 3, 500, (1, 1, 1))
+        for ob in list(bpy.data.objects):
+            if ob.name.startswith("Ribbon"): bpy.data.objects.remove(ob)
+        cam = bpy.data.cameras.new("o"); cam.type = "ORTHO"; cam.ortho_scale = 10.6
+        o = bpy.data.objects.new("o", cam); sc.collection.objects.link(o); o.location = (2.4, -20, 0); sc.camera = o
+        o.rotation_euler = (math.pi/2, 0, 0)
+        o.location = (-.1, -20, 2.25); o.rotation_euler = (Quaternion((0, 1, 0), math.radians(90)) @ Quaternion((1, 0, 0), math.pi/2)).to_euler()
+        sc.render.resolution_x, sc.render.resolution_y = 1600, 420; sc.cycles.samples = 32
+        sc.render.filepath = str(OUT/"katana_shape.png"); bpy.ops.render.render(write_still=True); return
     mist(); shards(ice_mat(), emit_mat("Mote", (.55, .85, 1.0), 7.0, False, False))
     sc.render.engine = "CYCLES"; sc.cycles.use_denoising = True; sc.cycles.adaptive_threshold = .02
     sc.cycles.transparent_max_bounces = 24; sc.cycles.volume_step_rate = 1.0 if not DRAFT else 2.0
