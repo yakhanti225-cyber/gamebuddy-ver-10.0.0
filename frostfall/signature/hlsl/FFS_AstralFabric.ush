@@ -1,0 +1,28 @@
+//@th ผ้าดวงดาว
+//@model SM_SIG_Drape
+//@state ค่ำคืนในเนื้อผ้า
+//@layers กำมะหยี่|เนบิวลาใต้ผิว|ดาวหลายระยะ|ด้ายเงินเย็บกลุ่มดาว
+//@ordinary 0.05,0.06,0.13,0,0.85
+//@material_ref กำมะหยี่สีครามและด้ายเงิน
+//@visual_ref ภาพถ่ายท้องฟ้าที่ดาวใกล้-ไกลเลื่อนต่างกัน (parallax); แสงขอบของกำมะหยี่
+//@why ท้องฟ้าอยู่ลึกใต้เส้นใย ไม่ใช่ลายพิมพ์บนผ้า
+ float ndv = saturate(abs(dot(N,V)));
+ Base = float3(0.012,0.016,0.045);
+ Sheen = float3(0.10,0.14,0.34) * pow(1.0-ndv, 2.0) * Layers.x;
+ float neb = smoothstep(0.42, 0.85, fbm((P - V*0.35)*2.2 + float3(Time*0.02,0.0,0.0)));
+ Emissive = lerp(float3(0.02,0.05,0.11), float3(0.09,0.03,0.1), vn(P*1.7)) * neb * State * Layers.y;
+#if FF_LOW
+ int n = 2;
+#else
+ int n = 3;
+#endif
+ for (int i = 0; i < n; i++) {
+   float3 q = (P - V*(0.12 + 0.22*float(i))) * (16.0 + 9.0*float(i));
+   float3 cell = floor(q); float r = h31(cell);
+   float s = step(0.86, r) * smoothstep(0.22, 0.0, length(frac(q) - h33(cell)*0.6 - F3(0.2)));
+   Emissive += float3(0.75,0.82,1.0) * s * State * (0.5 + 0.5*sin(Time*(0.6+r) + r*50.0)) * (0.5 + Power) * Layers.z;
+ }
+ float4 m = MOTIF(P.xy*0.75);
+ float thread = m.g * Layers.w;
+ Base = lerp(Base, float3(0.62,0.64,0.7), thread); Metallic = thread; Roughness = lerp(0.88, 0.3, thread);
+ Height = thread*0.008 + vn(P*120.0)*0.001;

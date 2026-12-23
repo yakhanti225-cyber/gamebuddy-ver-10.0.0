@@ -1,0 +1,54 @@
+// Frostfall Signature Rendering System: shared functions for every prototype.
+// FF_LOW = 1 builds the low-spec permutation (fewer cells, octaves and parallax layers).
+#define F3(x) float3((x),(x),(x))
+float h31(float3 p){ p = frac(p * 0.3183099 + float3(0.1,0.2,0.3)); p *= 17.0; return frac(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float3 h33(float3 p){ return float3(h31(p), h31(p + F3(19.19)), h31(p + F3(47.7))); }
+float vn(float3 p){
+  float3 i = floor(p), f = frac(p); f = f*f*(F3(3.0) - 2.0*f);
+  float a = lerp(h31(i), h31(i+float3(1,0,0)), f.x), b = lerp(h31(i+float3(0,1,0)), h31(i+float3(1,1,0)), f.x);
+  float c = lerp(h31(i+float3(0,0,1)), h31(i+float3(1,0,1)), f.x), d = lerp(h31(i+float3(0,1,1)), h31(i+float3(1,1,1)), f.x);
+  return lerp(lerp(a,b,f.y), lerp(c,d,f.y), f.z);
+}
+float fbm(float3 p){
+  float s = vn(p)*0.55 + vn(p*2.13)*0.3;
+#if FF_LOW
+  return s / 0.85;
+#else
+  return s + vn(p*4.41)*0.15;
+#endif
+}
+// x = nearest distance, y = second nearest, z = cell id
+float3 vor(float3 p){
+  float3 i = floor(p), f = frac(p); float d1 = 8.0, d2 = 8.0, id = 0.0;
+#if FF_LOW
+  float3 side = step(F3(0.5), f) - F3(1.0);
+  for (int k = 0; k <= 1; k++) for (int j = 0; j <= 1; j++) for (int l = 0; l <= 1; l++) {
+    float3 g = side + float3(float(l), float(j), float(k));
+#else
+  for (int k = -1; k <= 1; k++) for (int j = -1; j <= 1; j++) for (int l = -1; l <= 1; l++) {
+    float3 g = float3(float(l), float(j), float(k));
+#endif
+    float3 r = g + h33(i+g) - f; float d = dot(r,r);
+    if (d < d1) { d2 = d1; d1 = d; id = h31(i+g+F3(3.3)); } else if (d < d2) { d2 = d; }
+  }
+  return float3(sqrt(d1), sqrt(d2), id);
+}
+// temperature 0..1 -> blackbody-like emission (dull red to straw white)
+float3 heatColor(float t){
+  float3 c = lerp(float3(0.0,0.0,0.0), float3(0.35,0.015,0.0), saturate(t*3.0));
+  c = lerp(c, float3(1.0,0.22,0.01), saturate((t-0.33)*2.5));
+  return lerp(c, float3(1.0,0.72,0.32), saturate((t-0.75)*4.0));
+}
+// temper colours of heated steel: straw, bronze, purple, blue
+float3 temperColor(float t){
+  float3 c = lerp(float3(0.55,0.53,0.5), float3(0.62,0.48,0.2), saturate(t*4.0));
+  c = lerp(c, float3(0.42,0.2,0.12), saturate((t-0.25)*4.0));
+  c = lerp(c, float3(0.24,0.1,0.3), saturate((t-0.5)*4.0));
+  return lerp(c, float3(0.08,0.17,0.42), saturate((t-0.72)*4.0));
+}
+// thin film: phase difference per wavelength from film thickness and view angle
+float3 thinFilm(float ndv, float thicknessNm){
+  float cosT = sqrt(1.0 - (1.0 - ndv*ndv) / (1.8*1.8));
+  float opd = 2.0 * 1.8 * thicknessNm * cosT;
+  return F3(0.5) + 0.5*cos(6.2831853 * opd / float3(650.0, 540.0, 450.0));
+}

@@ -1,0 +1,29 @@
+//@th ความจริงแตกร้าว
+//@model SM_SIG_Tablet
+//@state การแตกร้าว
+//@layers หินผนังโลกเดิม|เส้นร้าว|โลกอีกด้าน (3 ชั้นลึก)|เศษที่เคลื่อนหลุด
+//@ordinary 0.22,0.21,0.20,0,0.8
+//@material_ref กระจกแตกและหินชนวนแยกชั้น
+//@visual_ref รอยร้าวรัศมีจากจุดกระแทกเดียว; ของหลังกระจกเลื่อนตามมุมมอง
+//@why ต้องเห็นว่ามีพื้นที่อยู่ข้างหลังจริง
+float3 v = vor(P*3.0);
+float dist = length(P.xy - float2(0.18,-0.1)) + (v.z-0.5)*0.5;
+float open01 = smoothstep(State*1.9, State*1.9 - 0.5, dist) * step(0.001, State);
+float hole = step(0.42, v.z) * open01 * step(0.0, N.z);
+float crack = smoothstep(0.05, 0.0, v.y - v.x) * smoothstep(State*1.9 + 0.3, State*1.9 - 0.2, dist) * step(0.001,State) * Layers.y;
+Base = float3(0.14,0.135,0.13) * (0.7 + 0.6*fbm(P*9.0)); Roughness = 0.82;
+Base = lerp(F3(0.18), Base, Layers.x);
+Height = fbm(P*13.0)*0.01 + (v.z-0.5)*(0.05 + 0.012*sin(Time*0.8 + v.z*30.0))*open01*Layers.w;
+// far to near: each layer is intersected at its own depth, so they shift against each other
+float3 other = lerp(float3(0.11,0.035,0.07), float3(0.006,0.008,0.026), saturate((P.y - V.y*2.0)*0.6+0.45));
+float2 sq = (P - V*3.0).xy*13.0;
+other += F3(step(0.9, h31(float3(floor(sq), 0.0))) * smoothstep(0.16, 0.03, length(frac(sq) - F3(0.5).xy)));
+for (int i = 3; i >= 1; i--) {
+  float3 q = P - V * ((P.z + 0.35*float(i)) / max(V.z, 0.25));
+  float ridge = -0.8 + 0.26*float(i) + vn(float3(q.x*3.1 + float(i)*7.0, 0.0, 0.0))*0.75 + vn(float3(q.x*11.0, float(i), 0.0))*0.16;
+  if (q.y < ridge) { other = float3(0.022,0.012,0.026) * float(4 - i) * float(4 - i) * 0.6; }
+}
+hole *= Layers.z;
+Base = lerp(Base, F3(0.0), hole);
+Metallic = 0.0; Roughness = lerp(Roughness, 1.0, hole); Height *= 1.0 - hole;
+Emissive = other*hole*(0.35 + 0.6*Power) + float3(0.5,0.45,0.62)*crack*(1.0-hole)*(0.05 + 0.5*Power);

@@ -1,0 +1,29 @@
+//@th เกล็ดมังกร
+//@model SM_SIG_Pauldron
+//@state จังหวะหายใจ (เกล็ดเผยอ)
+//@layers เกล็ดซ้อน|ฟิล์มบางเหลือบ|ความร้อนใต้เกล็ด|สึกที่ขอบ
+//@ordinary 0.13,0.10,0.08,0,0.55
+//@material_ref เกล็ดงูและปลามังกร; เคราตินซ้อนชั้น
+//@visual_ref แถวเกล็ดเหลื่อมกัน ขนาดเล็กลงตามแนวโค้ง และแต่ละเกล็ดเอียงต่างกัน
+//@why รูปทรงเกล็ดต้องมาก่อนความเหลือบ
+float2 g = float2(atan2(P.x, P.z)*3.6, P.y*8.5);
+float row = floor(g.y); g.x += frac(row*0.5) + (h31(float3(row,1.0,2.0))-0.5)*0.25;
+float2 c = float2(frac(g.x)-0.5, frac(g.y));
+float2 idc = float2(floor(g.x), row);
+float d = length(c*float2(1.6,1.0) - float2(0.0,0.1));
+if (c.y > 0.55 && d > 0.62) { idc.y += 1.0; c.y -= 1.0; idc.x += c.x > 0.0 ? 0.5 : -0.5; c.x += c.x > 0.0 ? -0.5 : 0.5; d = length(c*float2(1.6,1.0) - float2(0.0,0.1)); }
+float id = h31(float3(idc, 5.0));
+float scale = smoothstep(0.92, 0.78, d);
+float keel = smoothstep(0.08, 0.0, abs(c.x)) * scale;
+float breath = (0.5 + 0.5*sin(Time*1.4 - P.y*3.0)) * State;
+Height = (scale*(0.45 + c.y*0.55) + keel*0.2) * (0.022 + 0.008*breath) * Layers.x;
+Base = float3(0.035,0.03,0.028) + float3(0.04,0.018,0.01)*id;
+float ndv = saturate(dot(N, V));
+float3 film = thinFilm(ndv, 330.0 + id*60.0 + P.y*40.0) * float3(0.10,0.13,0.09);
+Base = lerp(Base, film, 0.6*scale*Layers.y*(1.0-ndv*0.5));
+Base = lerp(F3(0.18), Base, Layers.x);
+Metallic = 0.55; Roughness = 0.3 + (1.0-scale)*0.45 + vn(P*60.0)*0.08;
+float gap = (1.0 - scale) * Layers.z;
+Emissive = heatColor(0.35 + 0.35*Power) * gap * breath * (0.3 + 1.5*Power);
+float wear = smoothstep(0.66, 0.85, d) * scale * step(0.45, id) * Layers.w;
+Base = lerp(Base, float3(0.32,0.25,0.18), wear); Roughness = lerp(Roughness, 0.55, wear);

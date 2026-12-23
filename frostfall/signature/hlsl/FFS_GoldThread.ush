@@ -1,0 +1,22 @@
+//@th ปักดิ้นทอง
+//@model SM_SIG_Drape
+//@state อายุของดิ้นทอง
+//@layers ผ้าขนสัตว์|ดิ้นทองนูน|เกลียวเส้นด้าย|ด้ายหลุดและหมอง
+//@ordinary 0.035,0.10,0.09,0,0.9
+//@material_ref การปักดิ้น goldwork บนผ้าขนสัตว์
+//@visual_ref เส้นโลหะพันเกลียวสะท้อนเป็นจุดเรียง; ลายมีรูปนูนจากไส้รอง
+//@why ลายทองมีความหมาย (กิ่งน้ำค้างแข็ง) และเป็นงานเย็บ ไม่ใช่สีทองทาทับ
+float4 m = MOTIF(P.xy*0.8 + float2(0.13,0.07));
+float g = m.g * Layers.y;
+float twist = 0.5 + 0.5*sin((P.x*1.7 + P.y)*190.0 + m.a*25.0);
+Base = float3(0.012,0.05,0.045) * (0.75 + 0.5*vn(P*85.0));
+Sheen = float3(0.04,0.11,0.1) * pow(1.0 - saturate(abs(dot(N,V))), 2.0);
+Metallic = 0.0; Roughness = 0.92;
+Base = lerp(F3(0.18), Base, Layers.x); Sheen *= Layers.x;
+float tarnish = smoothstep(0.75 - State*0.5, 0.95 - State*0.5, fbm(P*5.5)) * Layers.w;
+float3 gold = lerp(float3(1.0,0.69,0.25), float3(0.2,0.13,0.06), tarnish);
+float broken = step(0.82, vn(P*31.0)) * State * Layers.w;
+g *= 1.0 - broken;
+Base = lerp(Base, gold * lerp(1.0, 0.65 + 0.5*twist, Layers.z), g);
+Metallic = g; Roughness = lerp(Roughness, 0.24 + twist*0.18 + tarnish*0.35, g);
+Height = g*(0.011 + twist*0.0035*Layers.z) + vn(P*85.0)*0.0016;

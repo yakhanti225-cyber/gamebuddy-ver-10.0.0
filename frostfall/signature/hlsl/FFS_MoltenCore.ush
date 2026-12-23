@@ -1,0 +1,22 @@
+//@th แกนหลอมเหลว
+//@model SM_SIG_Pauldron
+//@state อุณหภูมิ
+//@layers เปลือกหินบะซอลต์|รอยแตกเปิดแกน|การไหลของแกน|เถ้าบนผิว
+//@ordinary 0.10,0.09,0.085,0,0.7
+//@material_ref ลาวาแบบ pahoehoe ที่เปลือกเย็นตัว
+//@visual_ref แผ่นเปลือกดำแยกด้วยรอยส้ม สว่างสุดตรงรอยแคบสุด; สีตามอุณหภูมิจริง
+//@why แสงมีแหล่งกำเนิดจากความร้อนข้างใต้
+float3 flow = float3(0.0, -Time*0.09, 0.0);
+float3 v = vor(P*3.6 + F3(fbm(P*2.0)*0.9));
+float gapW = 0.03 + State*0.2;
+float gap = smoothstep(gapW, 0.0, v.y - v.x) * Layers.y;
+float churn = fbm(P*7.0 + flow*9.0*Layers.z);
+float crust = fbm(P*19.0);
+Base = float3(0.028,0.024,0.022) * (0.6 + crust);
+Roughness = 0.62 + crust*0.25; Metallic = 0.0;
+Height = (1.0-gap)*(0.02 + crust*0.01) * Layers.x;
+float temp = saturate(State*(0.55 + churn*0.6) + Power*0.15);
+Emissive = heatColor(temp) * gap * 2.4 + heatColor(temp*0.55) * smoothstep(0.35,0.0,v.y - v.x) * 0.35 * State;
+Base = lerp(Base, float3(0.02,0.008,0.004), gap);
+float ash = smoothstep(0.55, 0.75, vn(P*26.0)) * saturate(N.y) * (1.0 - gap) * Layers.w;
+Base = lerp(Base, float3(0.17,0.16,0.15), ash); Roughness = lerp(Roughness, 0.98, ash);

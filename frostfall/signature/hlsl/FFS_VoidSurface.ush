@@ -1,0 +1,23 @@
+//@th พื้นผิวความว่าง
+//@model SM_SIG_Pauldron
+//@state การกลืนกิน
+//@layers เกราะเดิม|ความดำที่ไม่สะท้อน|แสงดาวถูกดูดเข้าลึก|ขอบบิดเบี้ยว
+//@ordinary 0.012,0.011,0.015,0,0.2
+//@material_ref กำมะหยี่ดำดูดแสงมาก (ultra-black)
+//@visual_ref รูปสามมิติหายเป็นเงาแบนเพราะไม่มีแสงสะท้อน เหลือแต่เส้นขอบ
+//@why ความมืดสร้างด้วยการตัดแสงออก ตรงข้ามกับเอฟเฟกต์เรือง
+float n = fbm(P*3.0 + F3(Time*0.07));
+float eat = smoothstep(State*1.25, State*1.25 - 0.12, n) * step(0.001, State) * Layers.y;
+float ndv = saturate(dot(N,V));
+Base = lerp(lerp(F3(0.18), float3(0.24,0.23,0.22), Layers.x), F3(0.0), eat);
+Metallic = (1.0-eat); Roughness = lerp(0.36, 1.0, eat);
+Coat = -eat;
+Height = (1.0-eat)*fbm(P*20.0)*0.004;
+float3 q = P - V*(0.4 + 0.3*frac(Time*0.15));
+float2 sw = q.xy * (1.0 + 0.6*frac(Time*0.15));
+float2 mc = floor(sw*26.0);
+float mote = step(0.955, h31(float3(mc, 3.0))) * smoothstep(0.28, 0.05, length(frac(sw*26.0) - F3(0.5).xy)) * (1.0 - frac(Time*0.15));
+Emissive = float3(0.4,0.35,0.6) * mote * eat * Layers.z * (0.3 + Power);
+float lip = smoothstep(0.05, 0.0, abs(n - State*1.25 + 0.06)) * step(0.001,State) * Layers.y;
+float rim = smoothstep(0.35, 0.05, ndv + (vn(P*14.0 + F3(Time))-0.5)*0.25) * eat * Layers.w;
+Emissive += float3(0.085,0.04,0.15)*(lip + rim)*(0.5 + Power);

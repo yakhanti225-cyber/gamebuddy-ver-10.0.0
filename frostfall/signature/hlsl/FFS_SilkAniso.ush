@@ -1,0 +1,23 @@
+//@th ไหมทอลายสะท้อนตามทิศ
+//@model SM_SIG_Drape
+//@state เปียก
+//@layers เส้นยืน|ลายยกดอก|แสงสะท้อนตามทิศ|หยดน้ำ
+//@ordinary 0.30,0.03,0.05,0,0.7
+//@material_ref ผ้าไหมยกดอก: เส้นพุ่งและเส้นยืนสะท้อนคนละมุม
+//@visual_ref แถบแสงยาวตามรอยจีบที่เลื่อนเมื่อขยับ; ลายโผล่เมื่อมุมเปลี่ยน
+//@why ลายเกิดจากทิศเส้นใย สีเดียวกันทั้งผืน
+float4 m = MOTIF(P.xy*1.1);
+float figure = m.g * Layers.y;
+float3 dir = lerp(float3(0.0,1.0,0.0), float3(1.0,0.0,0.0), figure);
+float3 h = normalize(V + float3(0.35,0.6,0.7));
+float th = dot(dir, h) + (vn(float3(P.x*240.0, P.y*12.0, 0.0))-0.5)*0.14;
+float band = pow(saturate(1.0 - th*th), 24.0);
+float wet = State;
+Base = float3(0.16,0.012,0.028) * lerp(1.0, 0.45, wet);
+Sheen = float3(0.75,0.2,0.22) * band * (0.55 + 0.45*figure) * Layers.z * (1.0 - wet*0.5);
+Metallic = 0.0; Roughness = lerp(0.42, 0.12, wet);
+Base = lerp(F3(0.18), Base, Layers.x);
+Height = figure*0.003 + vn(float3(P.x*240.0, P.y*8.0, 0.0))*0.0009;
+float3 v = vor(P*float3(17.0,11.0,17.0));
+float drop = smoothstep(0.3, 0.1, v.x) * step(1.0 - wet*0.45, v.z) * Layers.w;
+Height += drop*0.012; Roughness = lerp(Roughness, 0.03, drop);

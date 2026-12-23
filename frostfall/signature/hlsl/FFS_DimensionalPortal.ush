@@ -1,0 +1,31 @@
+//@th ประตูมิติ (ต้นแบบความลึก)
+//@model SM_SIG_Gate
+//@state การเปิดประตู
+//@layers อุโมงค์มีความลึก|วงหินหมุนภายใน|โลกปลายทาง|ขอบฉีกขาด
+//@ordinary 0.03,0.03,0.035,0,0.6
+//@material_ref ถ้ำน้ำแข็งและน้ำวน
+//@visual_ref ผนังทรงกระบอกที่ไกลออกไปจริงเมื่อขยับกล้อง
+//@why คำนวณจุดตัดรังสีกับอุโมงค์จริง มุมมองเปลี่ยนแล้วเห็นผนังต่างกัน (ยังไม่ใช่ประตูที่ทะลุไปฉากอื่น)
+float r0 = length(P.xy);
+float open01 = State;
+float rim = 0.92*open01 + (fbm(float3(atan2(P.y,P.x)*3.0, Time*0.6, 0.0)) - 0.5)*0.14*Layers.w;
+Opacity = step(r0, rim);
+float3 d = -V; float dxy = max(dot(d.xy,d.xy), 1e-4);
+float b = dot(P.xy, d.xy), c = r0*r0 - 1.0;
+float t = (-b + sqrt(max(b*b - dxy*c, 0.0))) / dxy;
+float3 hit = P + d*t;
+float depth = -hit.z;
+float ang = atan2(hit.y, hit.x);
+float rock = fbm(float3(cos(ang)*3.0, sin(ang)*3.0, depth*2.2 - Time*0.35));
+float fade = exp(-depth*0.55);
+float3 wall = lerp(float3(0.008,0.02,0.035), float3(0.09,0.2,0.24), smoothstep(0.35,0.75,rock)) * fade * Layers.x;
+float spoke = step(0.72, vn(float3(ang*4.0 + floor(depth*1.6)*2.0 + Time*0.4, floor(depth*1.6), 0.0)));
+float ring = smoothstep(0.09, 0.0, abs(frac(depth*1.6 - Time*0.12)-0.5)) * spoke * fade * Layers.y;
+float3 q = P + d * min((-3.0 - P.z)/min(d.z, -0.05), 12.0);
+float3 world = lerp(float3(0.32,0.2,0.13), float3(0.02,0.05,0.13), saturate(q.y*0.6 + 0.5));
+world = lerp(world, float3(0.012,0.018,0.03), step(q.y, -0.35 + vn(float3(q.x*1.8,0.0,0.0))*0.55));
+world += F3(smoothstep(0.2,0.12,length(q.xy - float2(0.45,0.45)))) * 0.7;
+float through = smoothstep(2.4, 3.0, depth);
+Base = F3(0.0); Metallic = 0.0; Roughness = 1.0; Coat = -1.0;
+float torn = smoothstep(0.13, 0.0, abs(r0 - rim)) * Layers.w;
+Emissive = lerp(wall + float3(0.3,0.75,0.7)*ring*(0.4+Power), world*Layers.z, saturate(through)) + float3(0.35,0.7,0.75)*torn*(0.5 + Power);

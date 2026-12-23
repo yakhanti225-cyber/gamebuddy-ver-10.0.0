@@ -1,0 +1,22 @@
+//@th โลหะจากฟากฟ้า
+//@model SM_SIG_Sword
+//@state ความเอียงของลายเนื้อเหล็ก
+//@layers เหล็กพับหลายชั้น|ผลึกอุกกาบาต|ดาวฝังลึก|ขอบคมขัดเงา
+//@ordinary 0.55,0.56,0.58,1,0.3
+//@material_ref เหล็กอุกกาบาต (ลาย Widmanstätten) และเหล็กตีพับ pattern-welded
+//@visual_ref แผ่นตัดอุกกาบาตที่กัดกรดเห็นแถบตัดกันมุมคงที่
+//@why ความล้ำค่ามาจากโครงสร้างผลึก ไม่ใช่แสงเรือง
+float warp = fbm(P*float3(3.0,1.2,3.0));
+float fold = smoothstep(0.35, 0.65, abs(frac((P.x*7.0 + warp*3.5 + P.y*0.6))*2.0 - 1.0)) * Layers.x;
+float a = abs(frac((P.x*0.87 + P.y*0.5)*11.0 + floor(P.y*4.0 - P.x*6.0)*0.31)*2.0-1.0);
+float b = abs(frac((P.x*0.87 - P.y*0.5)*11.0 + floor(P.x*5.0 + P.y*3.0)*0.57)*2.0-1.0);
+float wid = smoothstep(0.8, 0.95, max(a, b*step(0.5, vn(P*9.0)))) * Layers.y * State;
+Base = lerp(float3(0.34,0.36,0.4), float3(0.62,0.62,0.6), fold);
+Base = lerp(Base, float3(0.8,0.78,0.72), wid*0.8);
+Metallic = 1.0; Roughness = lerp(0.36, 0.2, fold) - wid*0.08;
+float3 deep = P - V*0.09;
+float star = step(0.985, h31(floor(deep*70.0))) * (0.5 + 0.5*sin(Time*1.7 + h31(floor(deep*70.0))*40.0));
+Emissive = float3(0.55,0.7,1.0) * star * (0.15 + Power) * Layers.z;
+float edge = smoothstep(0.11, 0.15, abs(P.x)) * step(0.0, P.y) * Layers.w;
+Base = lerp(Base, float3(0.74,0.76,0.8), edge); Roughness = lerp(Roughness, 0.12, edge);
+Height = (fold*0.0016 - wid*0.001)*(1.0-edge);

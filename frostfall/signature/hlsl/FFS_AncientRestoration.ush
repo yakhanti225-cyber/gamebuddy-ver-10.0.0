@@ -1,0 +1,20 @@
+//@th บูรณะโบราณ (รอยเชื่อมทอง)
+//@model SM_SIG_Tablet
+//@state ความคืบหน้าการบูรณะ
+//@layers เซรามิกเคลือบดำ|รอยแตกเดิม|ทองหลอมไหลเชื่อม|ประกายความร้อนที่หัวรอย
+//@ordinary 0.045,0.043,0.042,0,0.14
+//@material_ref งานซ่อมคินสึงิ: รัก + ผงทองบนเครื่องเคลือบ
+//@visual_ref รอยทองนูนความกว้างไม่สม่ำเสมอตามแนวแตกจริง
+//@why ของที่เคยเสียหายมีประวัติ เป็นลวดลายที่ไม่ซ้ำกันทุกชิ้น
+float3 v = vor(P*2.4 + F3(fbm(P*5.0)*0.55));
+float edge = v.y - v.x;
+float crack = smoothstep(0.045 + vn(P*9.0)*0.05, 0.0, edge) * Layers.y;
+float progress = smoothstep(0.0, 0.08, State*2.7 - (P.y + 1.15 + fbm(P*3.0)*0.35));
+float gold = crack * progress * Layers.z;
+Base = float3(0.018,0.017,0.019) + F3(0.02)*step(0.82, vn(P*55.0));
+Roughness = 0.12; Metallic = 0.0; Coat = Layers.x;
+Base = lerp(Base, float3(0.16,0.12,0.09), crack*(1.0-progress)); Roughness = lerp(Roughness, 0.9, crack*(1.0-progress));
+Base = lerp(Base, float3(1.0,0.7,0.29), gold); Metallic = gold; Roughness = lerp(Roughness, 0.3 + vn(P*80.0)*0.12, gold);
+Height = -crack*(1.0-progress)*0.014 + gold*0.012;
+float tip = smoothstep(0.14, 0.0, abs(State*2.7 - (P.y + 1.15 + fbm(P*3.0)*0.35))) * step(0.02,State) * step(State,0.98);
+Emissive = heatColor(0.6 + Power*0.3) * tip * crack * Layers.w * 1.6;

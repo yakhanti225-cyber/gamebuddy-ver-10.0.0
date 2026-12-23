@@ -1,0 +1,23 @@
+//@th อาวุธผูกวิญญาณ
+//@model SM_SIG_Sword
+//@state การเชื่อมโยงกับเจ้าของ
+//@layers กระดูกและเหล็ก|เส้นเลือดพลัง|จังหวะหัวใจ|หมอกวิญญาณที่ขอบ
+//@ordinary 0.45,0.43,0.40,1,0.38
+//@material_ref กระดูกฝังในเหล็ก
+//@visual_ref คลื่นชีพจร ตุบ-ตุบ แล้วพัก; การแตกแขนงของเส้นเลือดใบไม้
+//@why อาวุธบอกสถานะผู้ถือด้วยจังหวะ ไม่ใช่ความสว่าง
+float3 q = P*float3(6.0,2.4,6.0) + F3(fbm(P*3.0)*1.8);
+float3 v = vor(q);
+float vein = smoothstep(0.085, 0.0, v.y - v.x) * smoothstep(1.3, -0.6, P.y - State*1.8) * Layers.y;
+float t = frac(Time*(0.7 + Power*0.9) - P.y*0.22);
+float beat = exp(-pow((t-0.12)*16.0, 2.0)) + 0.6*exp(-pow((t-0.34)*18.0, 2.0));
+float bone = smoothstep(-0.36, -0.46, P.y);
+float grain = fbm(P*float3(40.0,7.0,40.0));
+Base = lerp(float3(0.2,0.21,0.23), float3(0.42,0.37,0.28)*(0.75+0.5*grain), bone);
+Base = lerp(F3(0.18), Base, Layers.x);
+Metallic = (1.0 - bone)*Layers.x; Roughness = lerp(0.3, 0.6, bone);
+Base = lerp(Base, float3(0.1,0.012,0.02), vein);
+Height = vein*0.006 + bone*0.002;
+Emissive = float3(0.85,0.08,0.12) * vein * State * (0.08 + beat*(0.7 + Power) * Layers.z);
+float rim = pow(1.0 - saturate(dot(N,V)), 3.0);
+Emissive += float3(0.9,0.15,0.25) * rim * smoothstep(0.45,0.8, fbm(P*4.0 - float3(0.0,Time*0.8,0.0))) * State * Power * Layers.w;

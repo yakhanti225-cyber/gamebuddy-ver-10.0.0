@@ -1,0 +1,29 @@
+//@th รอยเสียหายตามตำแหน่ง
+//@model SM_SIG_Pauldron
+//@state ความลึกของรอย (แตะโมเดลเพื่อสร้างรอย)
+//@layers สีเคลือบเกราะ|รอยบุบจากแรง|สีกะเทาะเห็นเหล็ก|รอยร้าวรอบจุด
+//@ordinary 0.05,0.09,0.11,0,0.35
+//@material_ref เกราะเหล็กพ่นสีที่ถูกทุบ
+//@visual_ref รอยบุบกลางจุดปะทะ สีกะเทาะเป็นวงไม่เรียบ รอยร้าวแผ่ออก
+//@why รอยมีเหตุ: อยู่ตรงที่โดนจริง
+float dent = 0.0, chip = 0.0, ray = 0.0;
+float3 hits[4];
+float power4[4];
+hits[0] = Hit0.xyz; power4[0] = Hit0.w; hits[1] = Hit1.xyz; power4[1] = Hit1.w;
+hits[2] = Hit2.xyz; power4[2] = Hit2.w; hits[3] = Hit3.xyz; power4[3] = Hit3.w;
+float rough = fbm(P*16.0);
+for (int i = 0; i < 4; i++) {
+  float3 r = P - hits[i]; float d = length(r) + (rough-0.5)*0.09;
+  float s = power4[i] * State;
+  dent = max(dent, smoothstep(0.24, 0.0, d) * s);
+  chip = max(chip, smoothstep(0.2*s, 0.14*s, d) * step(0.01, s));
+  float a = atan2(r.y, r.x + r.z*0.5);
+  ray = max(ray, smoothstep(0.1, 0.0, abs(frac(a*1.11 + vn(r*11.0)*0.9)-0.5)) * smoothstep(0.46*s, 0.1, d) * step(0.01, s));
+}
+float wear = step(0.66, fbm(P*7.0)) * step(0.7, vn(P*23.0));
+float bare = saturate(chip*Layers.z + wear*0.6);
+Base = lerp(float3(0.025,0.07,0.085), float3(0.36,0.36,0.37), bare);
+Metallic = bare; Roughness = lerp(0.34, 0.4 + rough*0.2, bare); Coat = (1.0-bare)*0.4*Layers.x;
+float crack = ray * (1.0 - chip) * Layers.w;
+Base = lerp(Base, F3(0.008), crack);
+Height = -dent*0.07*Layers.y - crack*0.008 + (1.0-bare)*0.003;

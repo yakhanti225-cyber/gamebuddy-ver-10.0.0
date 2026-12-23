@@ -1,0 +1,22 @@
+//@th โลหะต้องคำสาป
+//@model SM_SIG_Sword
+//@state ระดับคำสาป
+//@layers เหล็กดี|คราบคำสาปลุกลาม|หนามผลึกที่งอก|การกระตุกของพื้นผิว
+//@ordinary 0.50,0.50,0.51,1,0.32
+//@material_ref สนิมกัดเป็นหลุม (pitting) และคราบน้ำมันดำ
+//@visual_ref เชื้อราที่ลุกลามเป็นแนวหน้าไม่เรียบจากจุดเริ่มเดียว
+//@why คำสาปเป็นกระบวนการ มีต้นทาง (ด้ามจับ) และทิศทาง
+float jitter = sin(Time*11.0)*sin(Time*3.7)*0.012*Layers.w*Power;
+float reach = -1.1 + State*3.4 + jitter*4.0;
+float front = P.y + fbm(P*5.0)*1.1 - 0.55;
+float c = smoothstep(reach, reach - 0.12, front) * step(0.001, State) * Layers.y;
+float edge = smoothstep(0.13, 0.0, abs(front - reach)) * step(0.001, State) * Layers.y;
+float3 v = vor(P*24.0);
+float pit = smoothstep(0.42, 0.0, v.x) * c;
+float barb = smoothstep(0.36, 0.05, vor(P*float3(11.0,5.0,11.0)).x) * c * Layers.z;
+Base = lerp(float3(0.46,0.46,0.47), float3(0.028,0.018,0.03), c);
+Metallic = 1.0 - c*0.55; Roughness = lerp(0.24, 0.55, c) - barb*0.4;
+float clayMask = (1.0-Layers.x)*(1.0-c); Base = lerp(Base, F3(0.18), clayMask); Metallic *= 1.0 - clayMask;
+Base = lerp(Base, float3(0.16,0.02,0.2), barb);
+Height = -pit*0.012 + barb*0.03 + jitter*c;
+Emissive = float3(0.38,0.06,0.5) * (edge*0.8 + barb*0.2*(0.5+0.5*sin(Time*5.0+v.z*20.0))) * (0.3 + Power);

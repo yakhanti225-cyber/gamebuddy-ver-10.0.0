@@ -1,0 +1,16 @@
+//@th ฟิล์มบางแทรกสอด
+//@model SM_SIG_Pauldron
+//@state ความหนาฟิล์ม
+//@layers โลหะฐาน|ชั้นฟิล์มแทรกสอด|ความหนาไม่เท่าตามการไหล|รอยนิ้วมือ/คราบน้ำมัน
+//@ordinary 0.10,0.10,0.11,1,0.2
+//@material_ref คราบน้ำมันบนน้ำ เปลือกปีกแมลง และโลหะชุบอโนไดซ์
+//@visual_ref แถบสีที่เปลี่ยนตามมุมมองและไหลตามความหนา
+//@why สีมาจากฟิสิกส์การแทรกสอด ไม่ใช่เท็กซ์เจอร์รุ้ง
+float flow = fbm(P*2.1 + F3(fbm(P*3.0 + float3(0.0,Time*0.03,0.0))));
+float thick = 180.0 + State*420.0 + (flow-0.5)*360.0*Layers.z;
+float ndv = saturate(dot(N,V));
+Base = lerp(lerp(F3(0.18), float3(0.09,0.09,0.1), Layers.x), thinFilm(ndv, thick)*0.42 + F3(0.05), 0.8*Layers.y);
+Metallic = 1.0;
+float smudge = smoothstep(0.55, 0.72, fbm(P*6.0)) * Layers.w;
+Roughness = 0.14 + smudge*0.24;
+Height = vn(P*70.0)*0.0006;

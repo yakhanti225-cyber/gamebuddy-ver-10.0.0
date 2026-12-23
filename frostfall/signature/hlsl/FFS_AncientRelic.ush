@@ -1,0 +1,22 @@
+//@th โบราณวัตถุ
+//@model SM_SIG_Tablet
+//@state ปัดฝุ่น / อายุ
+//@layers สัมฤทธิ์|คราบสนิมเขียว|ทองที่หลงเหลือในร่อง|ฝุ่น
+//@ordinary 0.42,0.28,0.14,1,0.35
+//@material_ref สัมฤทธิ์ขุดค้น สนิม verdigris และทองเปลวที่สึก
+//@visual_ref การสึกของวัตถุพิพิธภัณฑ์: ส่วนนูนเงาจากการจับ ร่องลึกเก็บสนิมและฝุ่น
+//@why อายุของของต้องอ่านได้จากตำแหน่งสึก ไม่ใช่รอยสุ่ม
+float4 m = TRIPLANAR(P*0.9, N);
+float carve = m.r;
+float low = fbm(P*3.2);
+float patina = saturate((low - 0.42)*3.5 + carve*0.9 - 0.1) * Layers.y;
+float gold = carve * smoothstep(0.45, 0.62, fbm(P*5.0 + F3(7.0))) * Layers.z;
+float dust = saturate(N.y*1.3 + carve*0.6 + fbm(P*14.0)*0.5 - 0.5) * (1.0 - State) * Layers.w;
+Base = float3(0.26,0.15,0.065) * (0.8 + 0.4*fbm(P*11.0));
+Metallic = 1.0; Roughness = 0.34;
+Base = lerp(F3(0.18), Base, Layers.x); Metallic *= Layers.x;
+float3 green = lerp(float3(0.07,0.17,0.13), float3(0.19,0.33,0.27), fbm(P*17.0));
+Base = lerp(Base, green, patina); Metallic = 1.0 - patina; Roughness = lerp(Roughness, 0.82, patina);
+Base = lerp(Base, float3(1.0,0.66,0.26), gold); Metallic = lerp(Metallic, 1.0, gold); Roughness = lerp(Roughness, 0.24, gold);
+Base = lerp(Base, float3(0.2,0.17,0.13), dust); Metallic *= 1.0 - dust; Roughness = lerp(Roughness, 0.95, dust);
+Height = -carve*0.014 + patina*fbm(P*40.0)*0.004;

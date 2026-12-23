@@ -1,0 +1,24 @@
+//@th งานสลักศักดิ์สิทธิ์
+//@model SM_SIG_Tablet
+//@state เผยลายตามเนื้อเรื่อง
+//@layers เงินขัดมือ|ลายสลักนูนต่ำ|ลงทองในร่อง|ลายซ่อนที่เผย
+//@ordinary 0.62,0.62,0.6,1,0.28
+//@material_ref เครื่องเงินสลักมือและการคร่ำทอง (damascening)
+//@visual_ref งานสลักที่อ่านได้จากเงาเมื่อแสงเฉียง; ลายอสมมาตรแบบช่างมือ
+//@why ความศักดิ์สิทธิ์มาจากฝีมือช่าง ไม่ใช่ออร่า
+float4 m = TRIPLANAR(P*0.8, N);
+float4 hidden = TRIPLANAR(P*0.9 + F3(0.31), N);
+float line1 = m.r * Layers.y;
+Base = float3(0.56,0.55,0.52) * (0.92 + 0.12*vn(P*float3(90.0,9.0,90.0)));
+Metallic = 1.0; Roughness = 0.24 + vn(P*7.0)*0.08 + line1*0.2;
+Base = lerp(F3(0.18), Base, Layers.x); Metallic *= Layers.x;
+float gild = line1 * step(0.45, fbm(P*2.3)) * Layers.z;
+Base = lerp(Base, float3(1.0,0.68,0.28), gild); Roughness = lerp(Roughness, 0.2, gild);
+Height = -line1*0.011 + gild*0.004;
+float radius = State*2.2;
+float wave = length(P - float3(-0.3,0.2,0.0));
+float show = hidden.b * smoothstep(radius, radius-0.25, wave) * Layers.w;
+float edge = smoothstep(0.1, 0.0, abs(wave - radius)) * step(0.02, State) * step(State, 0.98);
+Height -= show*0.008;
+Base = lerp(Base, float3(1.0,0.75,0.34), show);
+Emissive = float3(1.0,0.72,0.34) * (show*0.18 + edge*hidden.b*1.4) * (0.3 + Power);

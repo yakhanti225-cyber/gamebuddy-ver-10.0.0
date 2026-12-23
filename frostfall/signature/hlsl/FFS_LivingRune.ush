@@ -1,0 +1,22 @@
+//@th อักขระมีชีวิต
+//@model SM_SIG_Sword
+//@state ความตื่นของอักขระ
+//@layers เหล็กรมดำ|ร่องอักขระ|หมึกพลังที่เขียนตัวเอง|หยดพลังตกค้าง
+//@ordinary 0.30,0.31,0.33,1,0.42
+//@material_ref เหล็กรมดำ (blackened steel) ที่ตอกตัวอักษร
+//@visual_ref ลำดับขีดของพู่กันเขียนอักษร; รอยแตกกิ่ง 60 องศาของเกล็ดน้ำค้างแข็ง
+//@why อักขระต้องถูกเขียนทีละขีด ไม่ใช่เรืองพร้อมกันทั้งเล่ม
+float2 uv = float2(P.x*0.95 + 0.5, P.y*0.48);
+float4 m = MOTIF(uv);
+float groove = m.b * step(abs(P.x), 0.14) * step(-0.42, P.y) * Layers.y;
+float head = frac(Time*0.12 + floor(uv.y)*0.37);
+float written = step(m.a, head) * step(head - 0.55, m.a);
+float tip = smoothstep(0.05, 0.0, abs(m.a - head));
+Base = lerp(lerp(F3(0.18), float3(0.085,0.088,0.095), Layers.x), float3(0.32,0.34,0.36), groove);
+Metallic = 1.0; Roughness = 0.38 + fbm(P*9.0)*0.14 + groove*0.3;
+Height = -groove*0.012 + fbm(P*30.0)*0.0015;
+float ink = groove * (written*0.75 + tip*1.6) * State;
+float3 col = lerp(float3(0.10,0.45,0.55), float3(0.65,0.85,0.8), tip);
+Emissive = col * ink * (0.6 + 2.2*Power) * Layers.z;
+float drip = smoothstep(0.84, 0.96, vn(float3(P.x*40.0, P.y*6.0 + Time*1.3, P.z*40.0))) * step(abs(P.x),0.17);
+Emissive += float3(0.15,0.6,0.7) * drip * Power * State * Layers.w;

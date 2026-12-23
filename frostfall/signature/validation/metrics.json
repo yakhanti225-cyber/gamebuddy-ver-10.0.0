@@ -1,0 +1,222 @@
+[
+ {
+  "name": "FFS_AncientRelic",
+  "motion": 0,
+  "low_diff": 1.277,
+  "layer_diff": [
+   5.357,
+   5.629,
+   0.466,
+   0.319
+  ]
+ },
+ {
+  "name": "FFS_AncientRestoration",
+  "motion": 0,
+  "low_diff": 3.463,
+  "layer_diff": [
+   4.805,
+   5.553,
+   3.773,
+   0.603
+  ]
+ },
+ {
+  "name": "FFS_AstralFabric",
+  "motion": 0.755,
+  "low_diff": 1.668,
+  "layer_diff": [
+   3.361,
+   7.379,
+   0.401,
+   2.847
+  ]
+ },
+ {
+  "name": "FFS_CelestialMetal",
+  "motion": 0.08,
+  "low_diff": 0.37,
+  "layer_diff": [
+   0.659,
+   0.439,
+   0.033,
+   0.051
+  ]
+ },
+ {
+  "name": "FFS_CursedMetal",
+  "motion": 0.081,
+  "low_diff": 0.266,
+  "layer_diff": [
+   0.854,
+   3.479,
+   0.33,
+   0.002
+  ]
+ },
+ {
+  "name": "FFS_DimensionalPortal",
+  "motion": 8.784,
+  "low_diff": 1.632,
+  "layer_diff": [
+   7.879,
+   0.29,
+   4.39,
+   9.181
+  ]
+ },
+ {
+  "name": "FFS_DivineEngraving",
+  "motion": 0,
+  "low_diff": 0.083,
+  "layer_diff": [
+   14.918,
+   2.464,
+   0.697,
+   0.425
+  ]
+ },
+ {
+  "name": "FFS_DragonScale",
+  "motion": 0.604,
+  "low_diff": 0,
+  "layer_diff": [
+   14.939,
+   1.683,
+   0.314,
+   0.953
+  ]
+ },
+ {
+  "name": "FFS_FrozenCrystal",
+  "motion": 1.386,
+  "low_diff": 1.904,
+  "layer_diff": [
+   3.636,
+   1.233,
+   4.718,
+   3.806
+  ]
+ },
+ {
+  "name": "FFS_GoldThread",
+  "motion": 0,
+  "low_diff": 0.096,
+  "layer_diff": [
+   17.69,
+   3.117,
+   0.55,
+   0.178
+  ]
+ },
+ {
+  "name": "FFS_HeatForged",
+  "motion": 0,
+  "low_diff": 0.197,
+  "layer_diff": [
+   2.446,
+   2.07,
+   2.664,
+   0.314
+  ]
+ },
+ {
+  "name": "FFS_ImpactDamage",
+  "motion": 0,
+  "low_diff": 0.245,
+  "layer_diff": [
+   1.919,
+   0.278,
+   0.419,
+   0.104
+  ]
+ },
+ {
+  "name": "FFS_LivingRune",
+  "motion": 0.462,
+  "low_diff": 0.1,
+  "layer_diff": [
+   2.022,
+   0.565,
+   0.347,
+   0.14
+  ]
+ },
+ {
+  "name": "FFS_MoltenCore",
+  "motion": 0.991,
+  "low_diff": 5.455,
+  "layer_diff": [
+   1.447,
+   14.569,
+   0.975,
+   0.715
+  ]
+ },
+ {
+  "name": "FFS_RealityFracture",
+  "motion": 0.053,
+  "low_diff": 0.894,
+  "layer_diff": [
+   3.301,
+   2.188,
+   7.413,
+   0.368
+  ]
+ },
+ {
+  "name": "FFS_SilkAniso",
+  "motion": 0,
+  "low_diff": 0,
+  "layer_diff": [
+   12.689,
+   0.522,
+   2.608,
+   0
+  ]
+ },
+ {
+  "name": "FFS_Soulbound",
+  "motion": 0.639,
+  "low_diff": 1.081,
+  "layer_diff": [
+   2.231,
+   1.228,
+   0.281,
+   0.03
+  ]
+ },
+ {
+  "name": "FFS_SpectralArmor",
+  "motion": 1.737,
+  "low_diff": 0.262,
+  "layer_diff": [
+   3.691,
+   1.136,
+   3.93,
+   0.483
+  ]
+ },
+ {
+  "name": "FFS_ThinFilm",
+  "motion": 0.561,
+  "low_diff": 3.329,
+  "layer_diff": [
+   1.162,
+   10.708,
+   7.696,
+   0.729
+  ]
+ },
+ {
+  "name": "FFS_VoidSurface",
+  "motion": 5.627,
+  "low_diff": 3.272,
+  "layer_diff": [
+   0.579,
+   23.559,
+   0.339,
+   1.145
+  ]
+ }
+]
