@@ -186,7 +186,7 @@ def wall(tree, x0=1.9):
             forming = max(0.0, z - (top - .15))                     # the last panes are still sliding into place
             k = max(.45, 1.0 - forming*.6); lift = forming*.35
             corners = [(y + math.cos(a)*R_*1.0*k, z + lift + math.sin(a)*R_*1.0*k) for a in np.radians(np.arange(0, 360, 60))]
-            depth = rng.normal(0, .012) + forming*.25*rng.choice([-1, 1])
+            depth = rng.normal(0, .008) + forming*.06
             front = [surf(cy, cz, depth + .028) for cy, cz in corners]; back = [surf(cy, cz, depth - .028) for cy, cz in corners]
             bm = bmesh.new(); vf = [bm.verts.new(v) for v in front]; vb = [bm.verts.new(v) for v in back]
             bm.faces.new(vf); bm.faces.new(vb[::-1])
@@ -198,8 +198,8 @@ def wall(tree, x0=1.9):
             for a in range(6):                                       # thin lit seam around every pane
                 tube([front[a].lerp(front[(a+1) % 6], t) + Vector((.004, 0, 0)) for t in (0, .5, 1)], [.011]*3, glow.m, 6)
             if row == 0:
-                for _ in range(700 if DRAFT else 2600):
-                    u = rng.random()**2.2; yy = y + rng.uniform(-R_, R_)*.95
+                for _ in range(150 if DRAFT else 450):
+                    u = rng.random()**3.5*.45; yy = y + rng.uniform(-R_, R_)*.95
                     foot_pts.append(np.array(surf(yy, .02 + u*dz*.75, .035))); foot_n.append(np.array([1.0, 0, .2]))
     needles(foot_pts, foot_n, .024, frosty)
     pane = ice("Foot", .06)
@@ -250,6 +250,7 @@ def shrink(k, about):
 
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; tree = flat_floor() if SCENE in ("circle", "armor") else ground()
+    if SCENE == "attack": bpy.data.objects.remove(bpy.data.objects["Slab"]); tree = flat_floor()
     if SCENE == "circle":
         circle(tree, (.0, 0)); mage(0, 0, 0, (.8, -.6, -.35)); shrink(.62, (0, 0, 0))
         cam, look, lens = (0, -11.0, 17.0), (0, -.4, .4), 62
@@ -271,6 +272,9 @@ def main():
     area("back", (6, 8, 7), (0, 0, 3), 3.0, 2600, (.55, .70, 1.0))
     area("lamp", (10, -5, 2.5), (0, 0, 2.5), 1.5, 650, (1.0, .62, .34))
     if SCENE == "armor": area("through", (.6, -5.0, 5.5), (-.6, 0, 3.0), 2.0, 900, (.85, .9, 1.0))
+    if SCENE == "armor":
+        for lt in [o for o in bpy.data.objects if o.type == "LIGHT"]:          # keep the clear panes free of lamp reflections
+            lt.visible_glossy = False; lt.visible_transmission = False
     c = bpy.data.cameras.new("c"); c.lens = lens; o = bpy.data.objects.new("c", c); sc.collection.objects.link(o); sc.camera = o
     o.location = cam; o.rotation_euler = (Vector(look)-Vector(cam)).to_track_quat("-Z", "Y").to_euler()
     c.dof.use_dof = True; c.dof.aperture_fstop = 1.6 if SCENE == "attack" else 4.0; c.dof.focus_distance = (Vector(look)-Vector(cam)).length
